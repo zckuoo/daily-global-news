@@ -568,7 +568,7 @@
       {% for grp in market_groups %}
       <div class="group-label">{{ grp.group }}</div>
       <div class="ticker-grid">
-        {% for item in grp.items %}
+        {% for item in grp['items'] %}
         <div class="ticker-card">
           <div class="ticker-top">
             <span>{{ item.flag }} {{ item.region }}</span>
