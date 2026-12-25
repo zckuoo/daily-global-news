@@ -485,9 +485,9 @@ def summarize_with_gemini(
 """
 
     client = genai.Client(api_key=api_key)
-    preferred_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    preferred_model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
     model_candidates = [preferred_model]
-    for fallback_model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for fallback_model in ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"):
         if fallback_model not in model_candidates:
             model_candidates.append(fallback_model)
 
