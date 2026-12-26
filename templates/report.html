@@ -508,6 +508,31 @@
     .chg-down { color: var(--down); background: var(--down-bg); }
     .chg-flat { color: var(--neutral); background: var(--neutral-bg); }
 
+    /* Mini Sparkline inside Ticker Card */
+    .spark-wrap {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .spark-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-subtle);
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .spark-svg {
+      display: block;
+      width: 100%;
+      height: 36px;
+      overflow: visible;
+    }
+    .spark-up { color: var(--up); }
+    .spark-down { color: var(--down); }
+    .spark-flat { color: var(--neutral); }
+
     /* Filter Bar */
     .filter-bar {
       display: flex;
@@ -925,6 +950,28 @@
             {% endif %}
           {% else %}
             <span class="ticker-chg chg-flat">暫無報價</span>
+          {% endif %}
+          {% if item.sparkline %}
+          {% set sp = item.sparkline %}
+          {% set sp_color = 'var(--up)' if sp.trend_dir == 'up' else ('var(--down)' if sp.trend_dir == 'down' else 'var(--neutral)') %}
+          {% set grad_id = 'sg-' ~ grp.id ~ '-' ~ loop.index %}
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近{{ sp.days }}日趨勢</span>
+              <span class="spark-{{ sp.trend_dir }}" style="font-weight: 700;">{{ sp.period_label }}</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="{{ item.name }}近{{ sp.days }}日趨勢線">
+              <defs>
+                <linearGradient id="{{ grad_id }}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="{{ sp_color }}" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="{{ sp_color }}" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="{{ sp.area_points }}" fill="url(#{{ grad_id }})" />
+              <polyline points="{{ sp.points }}" fill="none" stroke="{{ sp_color }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="{{ sp.last_x }}" cy="{{ sp.last_y }}" r="2.8" fill="{{ sp_color }}" />
+            </svg>
+          </div>
           {% endif %}
         </div>
         {% endfor %}

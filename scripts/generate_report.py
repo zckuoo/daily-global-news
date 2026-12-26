@@ -294,8 +294,80 @@ def vix_regime(vix_val: float) -> str:
     return "顯著恐慌"
 
 
+def build_sparkline(
+    closes: list[float],
+    quote_type: str = "index",
+    width: int = 160,
+    height: int = 36,
+) -> dict[str, Any] | None:
+    """將最近約 20 個交易日收盤價轉成輕量內嵌 SVG 迷你趨勢線（含漸層面積與區間漲跌）。"""
+    pts = [float(v) for v in closes[-20:] if v is not None]
+    if len(pts) < 2:
+        return None
+
+    pad_x = 3.0
+    pad_y = 4.0
+    usable_w = width - pad_x * 2
+    usable_h = height - pad_y * 2
+
+    min_v = min(pts)
+    max_v = max(pts)
+    span = max_v - min_v
+
+    coords: list[tuple[float, float]] = []
+    n = len(pts)
+    for i, val in enumerate(pts):
+        x = pad_x + (usable_w * i / (n - 1))
+        if span == 0:
+            y = height / 2.0
+        else:
+            y = pad_y + usable_h * (1.0 - (val - min_v) / span)
+        coords.append((round(x, 1), round(y, 1)))
+
+    line_points = " ".join(f"{x},{y}" for x, y in coords)
+    first_x = coords[0][0]
+    last_x, last_y = coords[-1]
+    base_y = round(height - 1.0, 1)
+    area_points = f"{first_x},{base_y} {line_points} {last_x},{base_y}"
+
+    first_v, last_v = pts[0], pts[-1]
+    diff = last_v - first_v
+    if quote_type == "yield":
+        bps = diff * 100.0
+        if bps > 0.05:
+            trend_dir = "up"
+            period_label = f"+{bps:.1f} bps"
+        elif bps < -0.05:
+            trend_dir = "down"
+            period_label = f"{bps:.1f} bps"
+        else:
+            trend_dir = "flat"
+            period_label = "0.0 bps"
+    else:
+        pct = ((last_v - first_v) / first_v) * 100.0 if first_v else 0.0
+        if pct > 0.05:
+            trend_dir = "up"
+            period_label = f"+{pct:.1f}%"
+        elif pct < -0.05:
+            trend_dir = "down"
+            period_label = f"{pct:.1f}%"
+        else:
+            trend_dir = "flat"
+            period_label = "0.0%"
+
+    return {
+        "points": line_points,
+        "area_points": area_points,
+        "last_x": last_x,
+        "last_y": last_y,
+        "trend_dir": trend_dir,
+        "period_label": period_label,
+        "days": n,
+    }
+
+
 def fetch_market_quotes() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
-    """抓取全球主要指數、債券殖利率、VIX、外匯與商品報價，並標註交易日與休市狀態。"""
+    """抓取全球主要指數、債券殖利率、VIX、外匯與商品報價，含近 1 月趨勢線、交易日與休市狀態。"""
     results: list[dict[str, Any]] = []
     flat_map: dict[str, dict[str, Any]] = {}
     today_tw = NOW_TW.date()
@@ -315,15 +387,17 @@ def fetch_market_quotes() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any
             trade_date_str = ""
             is_stale = False
             extra_badge = ""
+            sparkline: dict[str, Any] | None = None
             available = False
 
             try:
                 ticker = yf.Ticker(sym)
-                hist = ticker.history(period="10d", interval="1d", auto_adjust=False)
+                hist = ticker.history(period="1mo", interval="1d", auto_adjust=False)
                 if hist is not None and not hist.empty:
                     closes = hist["Close"].dropna()
                     if len(closes) >= 1:
                         latest_val = float(closes.iloc[-1])
+                        sparkline = build_sparkline(closes.tolist(), quote_type=qtype)
                         last_idx = closes.index[-1]
                         trade_dt = last_idx.to_pydatetime().date() if hasattr(last_idx, "to_pydatetime") else None
                         if trade_dt:
@@ -390,6 +464,7 @@ def fetch_market_quotes() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any
                 "trade_date": trade_date_str,
                 "is_stale": is_stale,
                 "extra_badge": extra_badge,
+                "sparkline": sparkline,
                 "available": available,
             }
             quotes_out.append(record)
