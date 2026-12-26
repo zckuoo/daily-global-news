@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>每日全球市場晨報（分析師版）| 2026-12-26</title>
+  <title>每日全球市場晨報（分析師版）| 2026-12-27</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -705,9 +705,13 @@
       <div class="toolbar">
         
         <select class="select-archive" aria-label="切換過往晨報" onchange="if(this.value) location.href=this.value">
-          <option value="">📅 歷史存檔（共 1 期）</option>
+          <option value="">📅 歷史存檔（共 2 期）</option>
           
-          <option value="reports/2026-12-26.html" selected>
+          <option value="reports/2026-12-27.html" selected>
+            2026-12-27 · 中性震盪 (57)
+          </option>
+          
+          <option value="reports/2026-12-26.html" >
             2026-12-26 · 謹慎偏多 (62)
           </option>
           
@@ -721,23 +725,27 @@
 
   <main class="container">
     
+    <div class="stale-banner">
+      ⚠️ 休市提醒：部分歐美主要市場最近交易日距今已逾 1 個工作日（可能逢週末或國定假日休市），下方報價卡均已標註實際收盤日期以供核對。
+    </div>
+    
 
     <!-- Hero Banner + 30s TL;DR -->
     <section class="hero">
       <div class="hero-top">
         <div>
           <div class="hero-meta">
-            <span class="pill">🗓️ 2026-12-26（台北）</span>
+            <span class="pill">🗓️ 2026-12-27（台北）</span>
             
-            <span class="pill regime-pill regime-on">🟢 Risk-On · 風險偏好（偏多）</span>
+            <span class="pill regime-pill regime-mid">🟡 Neutral · 震盪觀望</span>
             
-            <span class="pill">📰 精選 12 則（不限 12 小時）</span>
+            <span class="pill">📰 精選 14 則（不限 12 小時）</span>
           </div>
           <h1>全球股・債・匯 晨間策略簡報</h1>
           
-          <div class="verdict-box">⚡ 30 秒定調：美股四大指數續揚、VIX持穩低檔，台股在AI護國神山強勢帶動下蓄勢挑戰前高。</div>
+          <div class="verdict-box">⚡ 30 秒定調：年底假期交投清淡，美股休市沿用，台股聚焦法人結帳與權值股盤整防守。</div>
           
-          <p class="hero-summary">美股三大指數在聖誕假期前夕延續漲勢，標普與道瓊再創佳績；儘管費半與台積電ADR微幅拉回，但整體低波動環境與美中延長貿易停戰協議提振全球風險情緒。亞股與台股在09:00開盤前維持偏多格局，半導體與AI核心供應鏈仍為資金聚焦主軸。</p>
+          <p class="hero-summary">受歐美聖誕與新年假期影響，全球市場處於休市沿用與交投清淡期。美股三大指數前一交易日全面收漲、VIX 保持 14.82 低檔平穩，市場情緒偏向溫和。然而亞股與台股受到外資假期效應及供應鏈雜音干擾，短線呈區間震盪整理。</p>
         </div>
 
         <!-- Semi-Quantitative SVG Sentiment Gauge -->
@@ -753,17 +761,17 @@
             </defs>
             <path d="M 20 108 A 90 90 0 0 1 200 108" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="15" stroke-linecap="round"/>
             <path d="M 20 108 A 90 90 0 0 1 200 108" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" opacity="0.92"/>
-            <g transform="translate(110,108) rotate(21.6)">
+            <g transform="translate(110,108) rotate(12.6)">
               <line x1="0" y1="0" x2="0" y2="-72" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
               <circle cx="0" cy="0" r="6.5" fill="#ffffff" />
             </g>
-            <text x="110" y="86" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">62</text>
+            <text x="110" y="86" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">57</text>
           </svg>
-          <div class="gauge-label">謹慎偏多</div>
+          <div class="gauge-label">中性震盪</div>
           <div class="gauge-breakdown">
             量化基準 59
             
-            · 新聞修正 +3
+            · 新聞修正 -2
             
           </div>
           
@@ -789,7 +797,7 @@
         <div class="kpi-pill">
           <div class="kpi-head">
             <span>S&amp;P 500</span>
-            <span>12/24</span>
+            <span>12/24 休</span>
           </div>
           <div class="kpi-val">7,430.93</div>
           <div class="kpi-chg kpi-up">
@@ -800,7 +808,7 @@
         <div class="kpi-pill">
           <div class="kpi-head">
             <span>費城半導體</span>
-            <span>12/24</span>
+            <span>12/24 休</span>
           </div>
           <div class="kpi-val">9,743.25</div>
           <div class="kpi-chg kpi-down">
@@ -811,7 +819,7 @@
         <div class="kpi-pill">
           <div class="kpi-head">
             <span>台積電 ADR</span>
-            <span>12/24</span>
+            <span>12/24 休</span>
           </div>
           <div class="kpi-val">348.11</div>
           <div class="kpi-chg kpi-down">
@@ -822,7 +830,7 @@
         <div class="kpi-pill">
           <div class="kpi-head">
             <span>10Y 美債</span>
-            <span>12/24</span>
+            <span>12/24 休</span>
           </div>
           <div class="kpi-val">5.03%</div>
           <div class="kpi-chg kpi-flat">
@@ -833,7 +841,7 @@
         <div class="kpi-pill">
           <div class="kpi-head">
             <span>VIX 恐慌</span>
-            <span>12/24</span>
+            <span>12/24 休</span>
           </div>
           <div class="kpi-val">14.82</div>
           <div class="kpi-chg kpi-down">
@@ -861,23 +869,23 @@
     <section class="card" style="margin-bottom: 20px;">
       <h2 class="card-title">
         <span>🔗 股・債・匯・商品 跨市場聯動解讀</span>
-        <span style="font-size: 0.78rem; font-weight: 500; color: var(--text-subtle);">VIX維持在14.82的低檔平穩區，且美股四大指數中三檔收高、S&amp;P 500期貨續揚，市場風險偏好延續，故給予+3分小幅上調。</span>
+        <span style="font-size: 0.78rem; font-weight: 500; color: var(--text-subtle);">VIX 保持在 14.82 的低波動水準顯示市場無恐慌賣壓，美股四大指數上漲提供良好基底，但考量台積電 ADR 略跌 0.50% 且費城半導體收黑，給予微幅保守調整。</span>
       </h2>
       <div class="grid-3">
         
         <div class="pillar-box">
           <div class="pillar-title">股市主線</div>
-          <p class="pillar-text">美股四大指數多數收紅（S&amp;P 500 +0.71%、道瓊 +0.86%），交投重心仍鎖定科技股與AI基建；費半雖跌 0.90%，但無礙大盤多頭氣勢，帶動非美股市與亞太區延續反彈動能。</p>
+          <p class="pillar-text">美股四大指數前一交易日均收高（S&amp;P 500 +0.71%、道瓊 +0.86%），但費半與台積電 ADR 逆勢小跌（分別 -0.90% 與 -0.50%），反映科技與半導體族群在高檔面臨獲利了結與 2027 年產能過剩的隱憂。</p>
         </div>
         
         <div class="pillar-box">
           <div class="pillar-title">債市定價</div>
-          <p class="pillar-text">美債 10 年期殖利率持平於 5.03%，短端 5 年期微幅回落 0.7 bps。殖利率高位盤整但未見失控飆升，為科技股估值壓力提供緩衝。</p>
+          <p class="pillar-text">10年期美債殖利率持平於 5.03%，長短端殖利率曲線維持相對穩定，未對高本益比科技股造成額外的評價修正壓力。</p>
         </div>
         
         <div class="pillar-box">
           <div class="pillar-title">匯率與商品</div>
-          <p class="pillar-text">美元指數（DXY）走軟下滑 0.29% 至 106.06，美元/台幣微跌至 32.98，亞幣壓力減輕；黃金期貨（+0.78%）與銅博士（+0.81%）同步走揚，反映實質需求與避險買盤並存。</p>
+          <p class="pillar-text">美元指數 DXY 回落至 106.06（-0.29%），美元/台幣收在 32.98，台幣壓力相對減輕；黃金期貨走揚至 3,646.70 美元（+0.78%），顯示資金在年底仍有部分避險需求。</p>
         </div>
         
       </div>
@@ -890,10 +898,10 @@
       <div class="card">
         <h2 class="card-title">
           <span>🇹🇼 亞股與台股 09:00 開盤前瞻</span>
-          <span class="badge-sentiment chg-flat">偏多開高</span>
+          <span class="badge-sentiment chg-flat">區間震盪</span>
         </h2>
         <p style="margin: 0 0 12px; font-size: 0.93rem; color: var(--text-muted);">
-          台積電ADR雖小跌 0.50%，但台灣加權指數前一交易日大漲 2.06%，加上外資認錯回補與美中延長貿易停戰利多，今日台股開盤有望受惠AI伺服器與半導體供應鏈撐盤，呈現偏多震盪、向上挑戰格局。
+          台股加權指數前一交易日受外資長假賣壓與法人結帳影響拉回，失守 3.9 萬關卡。今日受美股前日收漲但費半與台積電 ADR 小幅回檔影響，預期早盤將於平盤附近狹幅震盪，觀察護國神山台積電能否在長假期間傳出之「2027年產能搶光」利多下穩住陣腳。
         </p>
         
         <div class="sector-row">
@@ -909,9 +917,9 @@
         <div class="sector-row">
           <span class="sector-label">潛在承壓：</span>
           
-          <span class="badge-sentiment chg-down">部分高本益比傳產</span>
+          <span class="badge-sentiment chg-down">傳產週期股</span>
           
-          <span class="badge-sentiment chg-down">短線漲多獲利調節族群</span>
+          <span class="badge-sentiment chg-down">短線籌碼凌亂之中小型股</span>
           
         </div>
         
@@ -922,11 +930,11 @@
         <h2 class="card-title">💡 本期核心交易重點</h2>
         <ul class="bullet-list">
           
-          <li>美中貿易停戰協議正式延長六個月，大幅緩解全球供應鏈與地緣政治擔憂，激勵新興市場與亞股表現。</li>
+          <li>美股休市沿用：S&amp;P 500 報 7,430.93 點，VIX 恐慌指數維持 14.82 低檔平穩，市場波動度低。</li>
           
-          <li>美國 11 月核心 PCE 年增率報 3.4%，創 2023 年以來新高，通膨黏著度仍受華爾街高度關注。</li>
+          <li>台積電訂單與產能雜音：市場傳出 2027 年產能搶光但 2028 年恐面臨過剩考驗，短線牽動半導體評價。</li>
           
-          <li>台積電 2027 年產能傳出全數被搶光，凸顯AI強勁需求，但市場也開始前瞻2028年可能的產能過剩風險。</li>
+          <li>美元與亞幣走勢：美元指數回落至 106.06，台幣匯率收在 32.98，有助於外資賣壓進一步趨緩。</li>
           
         </ul>
       </div>
@@ -944,8 +952,8 @@
         <div class="cal-item">
           <div class="cal-time">🇺🇸 12/28 - 01/01</div>
           <div>
-            <div class="cal-title">美國年底至跨年期間經濟數據週</div>
-            <div class="cal-why">假期交投相對清淡，需留意流動性變化與年底機構法人結帳動作對資產價格的突發波動。</div>
+            <div class="cal-title">美國年底跨年假期週經濟數據與流動性變化</div>
+            <div class="cal-why">年底假期期間交投清淡，市場流動性不足可能放大個別資產的價格波動。</div>
           </div>
           <span class="badge-sentiment imp-mid">
             重要性：中
@@ -995,8 +1003,8 @@
           <div class="ticker-top">
             <span>🇺🇸 美國</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1038,8 +1046,8 @@
           <div class="ticker-top">
             <span>🇺🇸 美國</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1081,8 +1089,8 @@
           <div class="ticker-top">
             <span>🇺🇸 美國</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1124,8 +1132,8 @@
           <div class="ticker-top">
             <span>🇺🇸 美國</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1167,8 +1175,8 @@
           <div class="ticker-top">
             <span>🇹🇼 台股風向</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1210,8 +1218,8 @@
           <div class="ticker-top">
             <span>🤖 AI 指標</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1253,8 +1261,8 @@
           <div class="ticker-top">
             <span>🇺🇸 盤後/期貨</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1296,8 +1304,8 @@
           <div class="ticker-top">
             <span>🇺🇸 盤後/期貨</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1347,8 +1355,8 @@
           <div class="ticker-top">
             <span>🇺🇸 核心利率</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1390,8 +1398,8 @@
           <div class="ticker-top">
             <span>🇺🇸 中期利率</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1433,8 +1441,8 @@
           <div class="ticker-top">
             <span>🇺🇸 長天期</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1476,8 +1484,8 @@
           <div class="ticker-top">
             <span>🇺🇸 短天期</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1519,8 +1527,8 @@
           <div class="ticker-top">
             <span>⚡ 市場波動</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1615,8 +1623,8 @@
           <div class="ticker-top">
             <span>🇬🇧 英國</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1658,8 +1666,8 @@
           <div class="ticker-top">
             <span>🇫🇷 法國</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1701,8 +1709,8 @@
           <div class="ticker-top">
             <span>🇪🇺 歐元區</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1752,8 +1760,8 @@
           <div class="ticker-top">
             <span>🇹🇼 台灣</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1881,8 +1889,8 @@
           <div class="ticker-top">
             <span>🇭🇰 香港</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1924,8 +1932,8 @@
           <div class="ticker-top">
             <span>🇰🇷 南韓</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -1967,8 +1975,8 @@
           <div class="ticker-top">
             <span>🇮🇳 印度</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -2018,8 +2026,8 @@
           <div class="ticker-top">
             <span>💵 外匯</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -2104,8 +2112,8 @@
           <div class="ticker-top">
             <span>🇯🇵 外匯</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -2147,8 +2155,8 @@
           <div class="ticker-top">
             <span>🇪🇺 外匯</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -2190,8 +2198,8 @@
           <div class="ticker-top">
             <span>🥇 避險商品</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -2233,8 +2241,8 @@
           <div class="ticker-top">
             <span>🛢️ 能源</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -2276,8 +2284,8 @@
           <div class="ticker-top">
             <span>🧱 景氣風向</span>
             
-            <span class="date-chip ">
-              12/24 收
+            <span class="date-chip date-stale">
+              12/24 休市沿用
             </span>
             
           </div>
@@ -2328,10 +2336,10 @@
             <span>比特幣</span>
             
           </div>
-          <div class="ticker-price">48,788.83</div>
+          <div class="ticker-price">49,603.37</div>
           
             
-            <span class="ticker-chg chg-down">▼ -0.81%</span>
+            <span class="ticker-chg chg-down">▼ -0.51%</span>
             
           
           
@@ -2341,7 +2349,7 @@
           <div class="spark-wrap">
             <div class="spark-meta">
               <span>近20日趨勢</span>
-              <span class="spark-up" style="font-weight: 700;">+5.1%</span>
+              <span class="spark-up" style="font-weight: 700;">+4.6%</span>
             </div>
             <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="比特幣近20日趨勢線">
               <defs>
@@ -2350,9 +2358,9 @@
                   <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
                 </linearGradient>
               </defs>
-              <polygon points="3.0,35.0 3.0,21.5 11.1,17.1 19.2,17.6 27.3,4.0 35.4,19.4 43.5,19.2 51.6,16.3 59.7,16.3 67.8,24.6 75.9,30.9 84.1,32.0 92.2,28.6 100.3,24.5 108.4,18.7 116.5,21.5 124.6,27.7 132.7,14.6 140.8,18.9 148.9,9.4 157.0,11.1 157.0,35.0" fill="url(#sg-fx_commodities-8)" />
-              <polyline points="3.0,21.5 11.1,17.1 19.2,17.6 27.3,4.0 35.4,19.4 43.5,19.2 51.6,16.3 59.7,16.3 67.8,24.6 75.9,30.9 84.1,32.0 92.2,28.6 100.3,24.5 108.4,18.7 116.5,21.5 124.6,27.7 132.7,14.6 140.8,18.9 148.9,9.4 157.0,11.1" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="157.0" cy="11.1" r="2.8" fill="var(--up)" />
+              <polygon points="3.0,35.0 3.0,17.1 11.1,17.6 19.2,4.0 27.3,19.4 35.4,19.2 43.5,16.3 51.6,16.3 59.7,24.6 67.8,30.9 75.9,32.0 84.1,28.6 92.2,24.5 100.3,18.7 108.4,21.5 116.5,27.7 124.6,14.6 132.7,18.9 140.8,9.4 148.9,6.5 157.0,7.6 157.0,35.0" fill="url(#sg-fx_commodities-8)" />
+              <polyline points="3.0,17.1 11.1,17.6 19.2,4.0 27.3,19.4 35.4,19.2 43.5,16.3 51.6,16.3 59.7,24.6 67.8,30.9 75.9,32.0 84.1,28.6 92.2,24.5 100.3,18.7 108.4,21.5 116.5,27.7 124.6,14.6 132.7,18.9 140.8,9.4 148.9,6.5 157.0,7.6" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="7.6" r="2.8" fill="var(--up)" />
             </svg>
           </div>
           
@@ -2400,52 +2408,54 @@
           <span class="badge-sentiment chg-up">偏多</span>
           
         </div>
-        <p class="region-summary">美股在聖誕前夕交投穩健，S&amp;P 500與道瓊聯袂走高；通膨數據雖高於預期，但無礙市場對AI與風險資產的熱情。</p>
+        <p class="region-summary">美股受假期效應驅動維持高檔震盪，企業內部人看多情緒濃厚，提供市場下檔支撐。</p>
         <div class="news-grid">
           
-          <article class="news-card" data-search="華爾街歷經震撼的一年，對 2027 年交易策略意見分歧 經歷一整年的市場震撼後，華爾街分析師對 2027 年的通膨、利率及人工智慧投資前景看法分歧，經濟學家對聯準會下一步動向爭論不休。 The Economic Times 市場觀察 總體經濟 資產管理 美國">
+          <article class="news-card" data-search="企業內部人看多美股：3個現在值得買進股票的理由 企業內部人近期展現異常強烈的看多意願，這對一般投資人而言通常是市場具有支撐的良好訊號。分析指出多項利多支撐當前股市估值。 財經快訊 市場觀察 美股大盤 機構投資 美國">
             <div>
               <div class="news-tags">
                 <span class="tag">市場觀察</span>
                 
+                <span class="badge-sentiment chg-up">利多</span>
                 
-                <span class="tag-sector">#總體經濟</span>
                 
-                <span class="tag-sector">#資產管理</span>
+                <span class="tag-sector">#美股大盤</span>
+                
+                <span class="tag-sector">#機構投資</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVjYxM2ItNlE3dHlGeHVqYUNRS1dmTmJEZkVrN1p6cGJHQ2NGV1ZhNUpLUVZCVTRObU5LdERZaHpERzlqZFVlYXh5V1NTYUZJSjMzaFBTYnBWVS1tNnlzTWNCR04wQ29kUlpob3J4NTV6UC1mcXZuMHhaa2VJVEwyakJpRnZzc2EtMGI5OGdRX0x4cHl4RFRRNmVLMHVXV3U0SzJ1TGQ2dmFtRmxRRVBZbkdxS1ZwMTg5WF9wazgzb0VPa3RkNFlaZU84cFhWSG5QU051M2VQcw?oc=5" target="_blank" rel="noopener noreferrer">華爾街歷經震撼的一年，對 2027 年交易策略意見分歧</a>
+                <a href="https://www.marketwatch.com/story/3-reasons-why-this-is-a-great-time-to-buy-stocks-and-3-stocks-that-insiders-love-e597b053?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">企業內部人看多美股：3個現在值得買進股票的理由</a>
               </h3>
-              <p class="news-desc">經歷一整年的市場震撼後，華爾街分析師對 2027 年的通膨、利率及人工智慧投資前景看法分歧，經濟學家對聯準會下一步動向爭論不休。</p>
+              <p class="news-desc">企業內部人近期展現異常強烈的看多意願，這對一般投資人而言通常是市場具有支撐的良好訊號。分析指出多項利多支撐當前股市估值。</p>
             </div>
             <div class="news-footer">
-              <span>The Economic Times · 12/26 10:59</span>
-              <a class="read-link" href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVjYxM2ItNlE3dHlGeHVqYUNRS1dmTmJEZkVrN1p6cGJHQ2NGV1ZhNUpLUVZCVTRObU5LdERZaHpERzlqZFVlYXh5V1NTYUZJSjMzaFBTYnBWVS1tNnlzTWNCR04wQ29kUlpob3J4NTV6UC1mcXZuMHhaa2VJVEwyakJpRnZzc2EtMGI5OGdRX0x4cHl4RFRRNmVLMHVXV3U0SzJ1TGQ2dmFtRmxRRVBZbkdxS1ZwMTg5WF9wazgzb0VPa3RkNFlaZU84cFhWSG5QU051M2VQcw?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>財經快訊 · 12/27 01:10</span>
+              <a class="read-link" href="https://www.marketwatch.com/story/3-reasons-why-this-is-a-great-time-to-buy-stocks-and-3-stocks-that-insiders-love-e597b053?mod=mw_rss_topstories" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
-          <article class="news-card" data-search="美國 11 月核心 PCE 通膨率意外上升至 3.4%，創 2023 年以來新高 美國最新公布的個人消費支出（PCE）物價指數顯示，11月扣除食品與能源的核心PCE年增率達3.4%，顯示通膨具備一定黏著性。 Admirals 低於預期 總體經濟 聯準會政策 美國">
+          <article class="news-card" data-search="烏克蘭聖誕停火協議結束後，俄羅斯再度以飛彈轟炸基輔 三項預定假期停火中的第一項於週五結束，隨即傳出基輔遭受飛彈攻擊。地緣政治風險再度升溫，牽動能源與避險資產走勢。 財經快訊 事件衝擊 國防軍工 能源 美國">
             <div>
               <div class="news-tags">
-                <span class="tag">低於預期</span>
+                <span class="tag">事件衝擊</span>
                 
                 <span class="badge-sentiment chg-down">利空</span>
                 
                 
-                <span class="tag-sector">#總體經濟</span>
+                <span class="tag-sector">#國防軍工</span>
                 
-                <span class="tag-sector">#聯準會政策</span>
+                <span class="tag-sector">#能源</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://www.admirals.com/news/us-pce-inflation-december-2026" target="_blank" rel="noopener noreferrer">美國 11 月核心 PCE 通膨率意外上升至 3.4%，創 2023 年以來新高</a>
+                <a href="https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html" target="_blank" rel="noopener noreferrer">烏克蘭聖誕停火協議結束後，俄羅斯再度以飛彈轟炸基輔</a>
               </h3>
-              <p class="news-desc">美國最新公布的個人消費支出（PCE）物價指數顯示，11月扣除食品與能源的核心PCE年增率達3.4%，顯示通膨具備一定黏著性。</p>
+              <p class="news-desc">三項預定假期停火中的第一項於週五結束，隨即傳出基輔遭受飛彈攻擊。地緣政治風險再度升溫，牽動能源與避險資產走勢。</p>
             </div>
             <div class="news-footer">
-              <span>Admirals · 12/24 00:17</span>
-              <a class="read-link" href="https://www.admirals.com/news/us-pce-inflation-december-2026" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>財經快訊 · 12/27 01:42</span>
+              <a class="read-link" href="https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
@@ -2459,8 +2469,30 @@
           <span class="badge-sentiment chg-flat">中性</span>
           
         </div>
-        <p class="region-summary">收錄 0 則最新財經動態。</p>
+        <p class="region-summary">中國官方承諾加大 2027 年財政刺激與流動性支援，力求穩定資本市場信心。</p>
         <div class="news-grid">
+          
+          <article class="news-card" data-search="中國加大2027年刺激力度：承諾增加財政支出、提供流動性並加強債券監管 中國官方表態將在 2027 年加大經濟刺激力度，具體措施包含增加財政支出、確保市場流動性充裕並強化債券市場監管。政策面持續釋放穩增長訊號。 WEEX 政策動向 基礎建設 金融債券 中國與香港">
+            <div>
+              <div class="news-tags">
+                <span class="tag">政策動向</span>
+                
+                
+                <span class="tag-sector">#基礎建設</span>
+                
+                <span class="tag-sector">#金融債券</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMihAJBVV95cUxPRVhSMUJySUZPMVBfREZtNF9xOFYtbzhRZnh4V0o4Q01zaE8zS21IMEx2MFVwVFlPQmpqd015QlMtOWo5ejNkVkRqRFBBSXItSVZOVkdEeDFFRC02VVRTa2M3ZmtmWWtrUllYV2FCME1lQXVNU3FjcUJxWWNnT2djWDZ0MzB4RFBXZzhkR1h1QjAzWkl2RU8xeTBRYmdVd0FlSmFIbVFoZ1B0WE1KWEhWcm9nVFdlU3Qxb3NzcG1YZFdpMTZ4ZHlGUGY3Qm9MX1hhRkhBX2tVOFpSSm5ZMklGUGJNdUZjcGdhdjFjNTlDSmx2azNMU0ttc2ZEaEpnam5rRXVfNQ?oc=5" target="_blank" rel="noopener noreferrer">中國加大2027年刺激力度：承諾增加財政支出、提供流動性並加強債券監管</a>
+              </h3>
+              <p class="news-desc">中國官方表態將在 2027 年加大經濟刺激力度，具體措施包含增加財政支出、確保市場流動性充裕並強化債券市場監管。政策面持續釋放穩增長訊號。</p>
+            </div>
+            <div class="news-footer">
+              <span>WEEX · 12/26 05:48</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMihAJBVV95cUxPRVhSMUJySUZPMVBfREZtNF9xOFYtbzhRZnh4V0o4Q01zaE8zS21IMEx2MFVwVFlPQmpqd015QlMtOWo5ejNkVkRqRFBBSXItSVZOVkdEeDFFRC02VVRTa2M3ZmtmWWtrUllYV2FCME1lQXVNU3FjcUJxWWNnT2djWDZ0MzB4RFBXZzhkR1h1QjAzWkl2RU8xeTBRYmdVd0FlSmFIbVFoZ1B0WE1KWEhWcm9nVFdlU3Qxb3NzcG1YZFdpMTZ4ZHlGUGY3Qm9MX1hhRkhBX2tVOFpSSm5ZMklGUGJNdUZjcGdhdjFjNTlDSmx2azNMU0ttc2ZEaEpnam5rRXVfNQ?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
           
         </div>
       </div>
@@ -2472,53 +2504,51 @@
           <span class="badge-sentiment chg-flat">中性</span>
           
         </div>
-        <p class="region-summary">歐洲市場關注美中貿易戰動態及美晶片法案對全球供應鏈的衝擊，區域內交投受到假期氣氛影響相對平靜。</p>
+        <p class="region-summary">歐洲逢聖誕假期交投清淡，零售業 Boxing Day 銷售數據疲軟，反映通膨與生活成本壓力。</p>
         <div class="news-grid">
           
-          <article class="news-card" data-search="中國警告美國晶片法案恐引發全球經濟混亂 針對美國可能推動更嚴格的晶片出口限制，北京當局提出警告，認為此舉恐引發大規模貿易戰與更嚴重的全球經濟動盪。 BBC 政策動向 半導體 電子零組件 歐洲與英國">
+          <article class="news-card" data-search="英國 Boxing Day 零售銷售人潮較去年同期下滑 11% 根據 MRI Software 數據顯示，英國各大零售據點的人潮較去年同期減少 11%。顯示高通膨與生活成本壓力持續抑制民間消費動能。 財經快訊 低於預期 零售百貨 消費品 歐洲與英國">
             <div>
               <div class="news-tags">
-                <span class="tag">政策動向</span>
+                <span class="tag">低於預期</span>
                 
                 <span class="badge-sentiment chg-down">利空</span>
                 
                 
-                <span class="tag-sector">#半導體</span>
+                <span class="tag-sector">#零售百貨</span>
                 
-                <span class="tag-sector">#電子零組件</span>
+                <span class="tag-sector">#消費品</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">中國警告美國晶片法案恐引發全球經濟混亂</a>
+                <a href="https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">英國 Boxing Day 零售銷售人潮較去年同期下滑 11%</a>
               </h3>
-              <p class="news-desc">針對美國可能推動更嚴格的晶片出口限制，北京當局提出警告，認為此舉恐引發大規模貿易戰與更嚴重的全球經濟動盪。</p>
+              <p class="news-desc">根據 MRI Software 數據顯示，英國各大零售據點的人潮較去年同期減少 11%。顯示高通膨與生活成本壓力持續抑制民間消費動能。</p>
             </div>
             <div class="news-footer">
-              <span>BBC · 12/25 22:01</span>
-              <a class="read-link" href="https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>財經快訊 · 12/27 02:08</span>
+              <a class="read-link" href="https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
-          <article class="news-card" data-search="美中同意延長貿易停戰協議六個月 在美國考慮進一步緊縮晶片限制之際，美中雙方達成共識，將現行貿易停戰協議延長六個月，有助於暫時安定全球市場情緒。 BBC 政策動向 跨國貿易 科技硬體 歐洲與英國">
+          <article class="news-card" data-search="美中貿易休戰期延長六個月，惟晶片限制隱憂仍在 美中雙方同意將貿易休戰期延長六個月，有助於緩解短期供應鏈緊張，但川普考慮祭出更嚴格的晶片出口限制仍引發北京批評。 財經快訊 政策動向 半導體 跨國貿易 歐洲與英國">
             <div>
               <div class="news-tags">
                 <span class="tag">政策動向</span>
                 
-                <span class="badge-sentiment chg-up">利多</span>
                 
+                <span class="tag-sector">#半導體</span>
                 
                 <span class="tag-sector">#跨國貿易</span>
                 
-                <span class="tag-sector">#科技硬體</span>
-                
               </div>
               <h3 class="news-title">
-                <a href="https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">美中同意延長貿易停戰協議六個月</a>
+                <a href="https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">美中貿易休戰期延長六個月，惟晶片限制隱憂仍在</a>
               </h3>
-              <p class="news-desc">在美國考慮進一步緊縮晶片限制之際，美中雙方達成共識，將現行貿易停戰協議延長六個月，有助於暫時安定全球市場情緒。</p>
+              <p class="news-desc">美中雙方同意將貿易休戰期延長六個月，有助於緩解短期供應鏈緊張，但川普考慮祭出更嚴格的晶片出口限制仍引發北京批評。</p>
             </div>
             <div class="news-footer">
-              <span>BBC · 12/24 22:25</span>
+              <span>財經快訊 · 12/24 22:25</span>
               <a class="read-link" href="https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
@@ -2533,50 +2563,50 @@
           <span class="badge-sentiment chg-flat">中性</span>
           
         </div>
-        <p class="region-summary">日經指數受美股科技股拉回影響走跌，日銀總裁植田和男指出升息節奏將密切觀察AI發展與能源變數，日本債市則因新發公債規模受控暫鬆一口氣。</p>
+        <p class="region-summary">日本拍板史上最大規模預算案，東京通膨增溫推升日銀升息預期，日圓匯率維持在 161.81 低檔。</p>
         <div class="news-grid">
           
-          <article class="news-card" data-search="與日圓、能源並列變數，植田：日銀升息節奏看AI臉色 日本央行總裁植田和男表示，日銀未來的升息節奏除了考量日圓匯率與能源價格外，AI技術對全球經濟與通膨的影響也將是關鍵變數。 工商時報 政策動向 央行政策 金融業 日本">
+          <article class="news-card" data-search="日本拍板史上最大 151.7 兆日圓預算案！東京核心通膨創一年半新高，日銀升息壓力再升溫 日本政府正式拍板規模高達 151.7 兆日圓的歷史最大年度預算案。同時東京核心通膨率攀升至一年半新高，進一步強化市場對日銀未來持續升息的預期。 鉅亨網 政策動向 日本金融 公債 日本">
             <div>
               <div class="news-tags">
                 <span class="tag">政策動向</span>
                 
                 
-                <span class="tag-sector">#央行政策</span>
+                <span class="tag-sector">#日本金融</span>
                 
-                <span class="tag-sector">#金融業</span>
+                <span class="tag-sector">#公債</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ISzRWQnZURTRDbGpKMlRsTEhxbHJFUEpDMGJhQTRHX2VBYTU4dVVITEZYZERGb3dBYUtNZDkyOXB4bl9IdmsxTGplNFpmb28xdUQ4eVp3bThPRFI1Q1Aw?oc=5" target="_blank" rel="noopener noreferrer">與日圓、能源並列變數，植田：日銀升息節奏看AI臉色</a>
+                <a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBNQXB0TzhPYk1JT0wyZ0R0UGx2Y0szaXVLTTdPZFNZbGRiZWlwYmgwbG1pazBUeU03QW1xQUFiQkdPVnhFT25JN2Z2X21CX00?oc=5" target="_blank" rel="noopener noreferrer">日本拍板史上最大 151.7 兆日圓預算案！東京核心通膨創一年半新高，日銀升息壓力再升溫</a>
               </h3>
-              <p class="news-desc">日本央行總裁植田和男表示，日銀未來的升息節奏除了考量日圓匯率與能源價格外，AI技術對全球經濟與通膨的影響也將是關鍵變數。</p>
+              <p class="news-desc">日本政府正式拍板規模高達 151.7 兆日圓的歷史最大年度預算案。同時東京核心通膨率攀升至一年半新高，進一步強化市場對日銀未來持續升息的預期。</p>
             </div>
             <div class="news-footer">
-              <span>工商時報 · 12/25 03:00</span>
-              <a class="read-link" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ISzRWQnZURTRDbGpKMlRsTEhxbHJFUEpDMGJhQTRHX2VBYTU4dVVITEZYZERGb3dBYUtNZDkyOXB4bl9IdmsxTGplNFpmb28xdUQ4eVp3bThPRFI1Q1Aw?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>鉅亨網 · 12/25 13:30</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBNQXB0TzhPYk1JT0wyZ0R0UGx2Y0szaXVLTTdPZFNZbGRiZWlwYmgwbG1pazBUeU03QW1xQUFiQkdPVnhFT25JN2Z2X21CX00?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
-          <article class="news-card" data-search="高市早苗預算創新高但新發公債規模受控，日本債市暫鬆一口氣 日本新年度預算規模創下歷史新高，但由於新發行公債規模受到控制，使得日本債市暫時解除急速標售壓力，殖利率走勢保持平穩。 經濟日報 符合預期 公債市場 政府財政 日本">
+          <article class="news-card" data-search="日銀總裁：AI動向為升息關鍵指標，審慎評估經濟雙重效應 日本央行總裁表示，全球人工智慧（AI）產業的發展動向將是評估貨幣政策與升息步調的關鍵指標，央行將審慎評估其對實體經濟的雙重效應。 鉅亨網 市場觀察 科技股 央行政策 日本">
             <div>
               <div class="news-tags">
-                <span class="tag">符合預期</span>
+                <span class="tag">市場觀察</span>
                 
                 
-                <span class="tag-sector">#公債市場</span>
+                <span class="tag-sector">#科技股</span>
                 
-                <span class="tag-sector">#政府財政</span>
+                <span class="tag-sector">#央行政策</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sVXZxVTFSQXV5eGNzemQtSTl0Y0tuOVBpUndXd0pQZUo1dzVjMVlhX3p2aVExRzdmUXg4bFhqTGtwVEdibWtWR0xoZVBjN2ZVcUxiQnBscW1Ydw?oc=5" target="_blank" rel="noopener noreferrer">高市早苗預算創新高但新發公債規模受控，日本債市暫鬆一口氣</a>
+                <a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE1PWE84VXJ5T3RZS2JLbEkzeWZOd29uUFdjNUV2dHdvUW9lNHdkS0FYQ0RhejFxRDdEV1pDYi1TdUZsWmNKQ3BjTGtPUEdTWGc?oc=5" target="_blank" rel="noopener noreferrer">日銀總裁：AI動向為升息關鍵指標，審慎評估經濟雙重效應</a>
               </h3>
-              <p class="news-desc">日本新年度預算規模創下歷史新高，但由於新發行公債規模受到控制，使得日本債市暫時解除急速標售壓力，殖利率走勢保持平穩。</p>
+              <p class="news-desc">日本央行總裁表示，全球人工智慧（AI）產業的發展動向將是評估貨幣政策與升息步調的關鍵指標，央行將審慎評估其對實體經濟的雙重效應。</p>
             </div>
             <div class="news-footer">
-              <span>經濟日報 · 12/24 21:27</span>
-              <a class="read-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sVXZxVTFSQXV5eGNzemQtSTl0Y0tuOVBpUndXd0pQZUo1dzVjMVlhX3p2aVExRzdmUXg4bFhqTGtwVEdibWtWR0xoZVBjN2ZVcUxiQnBscW1Ydw?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>鉅亨網 · 12/24 14:40</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE1PWE84VXJ5T3RZS2JLbEkzeWZOd29uUFdjNUV2dHdvUW9lNHdkS0FYQ0RhejFxRDdEV1pDYi1TdUZsWmNKQ3BjTGtPUEdTWGc?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
@@ -2587,18 +2617,16 @@
         <div class="region-header">
           <div class="region-title">🇹🇼 台灣</div>
           
-          <span class="badge-sentiment chg-up">偏多</span>
+          <span class="badge-sentiment chg-flat">中性</span>
           
         </div>
-        <p class="region-summary">台積電2027年產能傳全數被搶光，魏哲家「吃光桌上食物」策略奏效；外資積極回補權值股，推升台股具備向上攻高動能。</p>
+        <p class="region-summary">台積電 2027 年產能傳全數被搶光，但市場同步示警 2028 年恐面臨過剩風險，外資賣股放緩帶動台幣匯率持穩。</p>
         <div class="news-grid">
           
-          <article class="news-card" data-search="台積電 2027 年產能傳全被搶光！專家示警 2028 年恐迎產能過剩考驗 市場傳出台積電 2027 年先進製程產能已被客戶全數預訂一空，AI伺服器需求強勁，不過專家也提醒需留意 2028 年潛在的產能過剩風險。 Yahoo股市 優於預期 半導體 AI伺服器 台灣">
+          <article class="news-card" data-search="台積電2027年產能傳全被搶光！AI伺服器增速恐驟降至8％ 專家示警：2028年恐迎產能過剩考驗 市場傳出台積電 2027 年先進製程產能已被客戶全數預訂，展現強勁需求；然而專家同步示警，隨著 AI 伺服器增速放緩，2028 年供應鏈可能面臨產能過剩挑戰。 Yahoo股市 市場觀察 半導體 AI伺服器 台灣">
             <div>
               <div class="news-tags">
-                <span class="tag">優於預期</span>
-                
-                <span class="badge-sentiment chg-up">利多</span>
+                <span class="tag">市場觀察</span>
                 
                 
                 <span class="tag-sector">#半導體</span>
@@ -2607,9 +2635,9 @@
                 
               </div>
               <h3 class="news-title">
-                <a href="https://news.google.com/rss/articles/CBMi-gNBVV95cUxNQ3YzeThWM3Nwa0otTEJKNU9XLWtfTjhPUGtzemNMbkcwWlBkQUczQzZhYkpjaU41THJGUElpQlhVZXdiaWFQaFNFNXc1ckE5OEVNOHpvaXY0TVJhaXBGTFBIamZMNjBxVDZhanB0ZlRmS3NrbXFfd1M0MldLS1VlV3ktemNyRzJEYmVxU280TXJLN0JTSFJLZ1dMdXpkdkV5d3pJcV9oZnhJYjFZckhiSGtoVjFMSFBlaFJRQ2cxTGF4bGJSeTMtWXVSa3I5dl9Mb1NjTGhlWlo0R1NFb1Z1dDQ0eVNHNmpkNWtGRkxBeng1SkU0VTdIaGtqUW1YMG9pSFZ4R1NVN3RlZDZrNEZJSkJTMlI5a09tVzRvcWFSaHUyVjhUMWdMUVFCQUxzU0oyZENWaERrOXludFhWRlUzRDJYMF9ESm5FZWdnWEdESG5lazRoeDh5WU00cTFoUUplMFBJVXhWUWV6bVlPZlBtb3l1QVcxTmk2cUs1enpoaEVLMnY2aDg0dzZhZmZkMmZMdWRoREpSa1d1ZzV6cER2ZkFVSXEzOFFJUTE4MzM5UGtRdWs3bW15UnM3YktwY0dkeGFYN0ViZmFQbk5zdUotOEQ1ZEcxLXpZTUZaZWR1WU0yOFI1a2FWSWF0bTRzR0ZjU3JWaXpURHNJZw?oc=5" target="_blank" rel="noopener noreferrer">台積電 2027 年產能傳全被搶光！專家示警 2028 年恐迎產能過剩考驗</a>
+                <a href="https://news.google.com/rss/articles/CBMi-gNBVV95cUxNQ3YzeThWM3Nwa0otTEJKNU9XLWtfTjhPUGtzemNMbkcwWlBkQUczQzZhYkpjaU41THJGUElpQlhVZXdiaWFQaFNFNXc1ckE5OEVNOHpvaXY0TVJhaXBGTFBIamZMNjBxVDZhanB0ZlRmS3NrbXFfd1M0MldLS1VlV3ktemNyRzJEYmVxU280TXJLN0JTSFJLZ1dMdXpkdkV5d3pJcV9oZnhJYjFZckhiSGtoVjFMSFBlaFJRQ2cxTGF4bGJSeTMtWXVSa3I5dl9Mb1NjTGhlWlo0R1NFb1Z1dDQ0eVNHNmpkNWtGRkxBeng1SkU0VTdIaGtqUW1YMG9pSFZ4R1NVN3RlZDZrNEZJSkJTMlI5a09tVzRvcWFSaHUyVjhUMWdMUVFCQUxzU0oyZENWaERrOXludFhWRlUzRDJYMF9ESm5FZWdnWEdESG5lazRoeDh5WU00cTFoUUplMFBJVXhWUWV6bVlPZlBtb3l1QVcxTmk2cUs1enpoaEVLMnY2aDg0dzZhZmZkMmZMdWRoREpSa1d1ZzV6cER2ZkFVSXEzOFFJUTE4MzM5UGtRdWs3bW15UnM3YktwY0dkeGFYN0ViZmFQbk5zdUotOEQ1ZEcxLXpZTUZaZWR1WU0yOFI1a2FWSWF0bTRzR0ZjU3JWaXpURHNJZw?oc=5" target="_blank" rel="noopener noreferrer">台積電2027年產能傳全被搶光！AI伺服器增速恐驟降至8％ 專家示警：2028年恐迎產能過剩考驗</a>
               </h3>
-              <p class="news-desc">市場傳出台積電 2027 年先進製程產能已被客戶全數預訂一空，AI伺服器需求強勁，不過專家也提醒需留意 2028 年潛在的產能過剩風險。</p>
+              <p class="news-desc">市場傳出台積電 2027 年先進製程產能已被客戶全數預訂，展現強勁需求；然而專家同步示警，隨著 AI 伺服器增速放緩，2028 年供應鏈可能面臨產能過剩挑戰。</p>
             </div>
             <div class="news-footer">
               <span>Yahoo股市 · 12/26 06:50</span>
@@ -2617,27 +2645,25 @@
             </div>
           </article>
           
-          <article class="news-card" data-search="17 檔外資認錯回補，南亞、聯發科等業績亮眼有望扮台股領頭羊 隨著年底作帳與外資心態轉趨積極，南亞、聯發科等 17 檔具備優異基本面的個股獲外資認錯回補，有望成為台股續創新高的重要領頭羊。 經濟日報 優於預期 半導體 塑化 台灣">
+          <article class="news-card" data-search="外資賣股放緩台幣壓力減，國銀：新台幣已近名目有效匯率長期平均下緣 隨著外資在年底假期前賣超力道放緩，匯市壓力減輕。本國銀行指出，目前新台幣匯率已接近名目有效匯率（NEER）的長期平均下緣，具備一定支撐力道。 經濟日報 市場觀察 金融匯率 外資動向 台灣">
             <div>
               <div class="news-tags">
-                <span class="tag">優於預期</span>
-                
-                <span class="badge-sentiment chg-up">利多</span>
+                <span class="tag">市場觀察</span>
                 
                 
-                <span class="tag-sector">#半導體</span>
+                <span class="tag-sector">#金融匯率</span>
                 
-                <span class="tag-sector">#塑化</span>
+                <span class="tag-sector">#外資動向</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UQTBibEFhTU9rTjBXV0Mzb3cxcTBzbW9RNWJaTnhaYXVQbnY4OHFFUkphcEh6OFFVekdNcFNVdXNCcjctaGsxbGxodFBVTFpxcnhtcFpfXzF1UQ?oc=5" target="_blank" rel="noopener noreferrer">17 檔外資認錯回補，南亞、聯發科等業績亮眼有望扮台股領頭羊</a>
+                <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTEBBOU1CNUVkM0kwY2tXNUQ5YXZCajlOeERhTTd6bmtlaXkyZHhfOGJ3ak9kczk1cEJzX0Eza1dLRFRUT3o4QS10c0RUN0gwOHc1dVNTS0JTUXkzQdIBX0FVX3lxTE4xbkp2V2VTMGZyODhWeElkbmdWZk11Q21hMHJ5NTYwbER4a1NQSmtjV0JKZ3hjRUVSNXNOVGtXTkVaVU9ZZ1JrbFg4dHBZd0pCczlGa0RtT0xfWUpUUlI4?oc=5" target="_blank" rel="noopener noreferrer">外資賣股放緩台幣壓力減，國銀：新台幣已近名目有效匯率長期平均下緣</a>
               </h3>
-              <p class="news-desc">隨著年底作帳與外資心態轉趨積極，南亞、聯發科等 17 檔具備優異基本面的個股獲外資認錯回補，有望成為台股續創新高的重要領頭羊。</p>
+              <p class="news-desc">隨著外資在年底假期前賣超力道放緩，匯市壓力減輕。本國銀行指出，目前新台幣匯率已接近名目有效匯率（NEER）的長期平均下緣，具備一定支撐力道。</p>
             </div>
             <div class="news-footer">
-              <span>經濟日報 · 12/26 03:20</span>
-              <a class="read-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UQTBibEFhTU9rTjBXV0Mzb3cxcTBzbW9RNWJaTnhaYXVQbnY4OHFFUkphcEh6OFFVekdNcFNVdXNCcjctaGsxbGxodFBVTFpxcnhtcFpfXzF1UQ?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>經濟日報 · 12/25 12:51</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTEBBOU1CNUVkM0kwY2tXNUQ5YXZCajlOeERhTTd6bmtlaXkyZHhfOGJ3ak9kczk1cEJzX0Eza1dLRFRUT3o4QS10c0RUN0gwOHc1dVNTS0JTUXkzQdIBX0FVX3lxTE4xbkp2V2VTMGZyODhWeElkbmdWZk11Q21hMHJ5NTYwbER4a1NQSmtjV0JKZ3hjRUVSNXNOVGtXTkVaVU9ZZ1JrbFg4dHBZd0pCczlGa0RtT0xfWUpUUlI4?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
@@ -2648,57 +2674,57 @@
         <div class="region-header">
           <div class="region-title">🇰🇷 南韓</div>
           
-          <span class="badge-sentiment chg-up">偏多</span>
+          <span class="badge-sentiment chg-flat">中性</span>
           
         </div>
-        <p class="region-summary">南韓受惠於AI記憶體熱潮，經濟表現備受國際肯定（經濟學人評為全球第二）；三星與SK海力士記憶體長約延伸至2033年，推升韓股動能。</p>
+        <p class="region-summary">南韓股市面臨外資單月大舉匯出壓力，但機構法人連續買超提供下檔支撐。</p>
         <div class="news-grid">
           
-          <article class="news-card" data-search="記憶體搶到 2033 年！三星、SK 海力士長約延至 7 年 受惠全球AI算力需求大爆發，三星與SK海力士等記憶體大廠的客戶長約訂單已大幅拉長至7年（甚至涵蓋至2033年），顯示AI記憶體結構性供不應求。 Yahoo股市 優於預期 記憶體 半導體 南韓">
+          <article class="news-card" data-search="外資 12 月在 KOSPI 市場大舉拋售 11 兆韓元股份 受全球資金結帳與 AI 類股震盪影響，外資 12 月在南韓 KOSPI 市場累計拋售金額高達 11 兆韓元，對大型權值股造成明顯提款壓力。 Seoul Economic Daily 事件衝擊 南韓股市 外資動向 南韓">
             <div>
               <div class="news-tags">
-                <span class="tag">優於預期</span>
+                <span class="tag">事件衝擊</span>
                 
-                <span class="badge-sentiment chg-up">利多</span>
+                <span class="badge-sentiment chg-down">利空</span>
                 
                 
-                <span class="tag-sector">#記憶體</span>
+                <span class="tag-sector">#南韓股市</span>
                 
-                <span class="tag-sector">#半導體</span>
+                <span class="tag-sector">#外資動向</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://news.google.com/rss/articles/CBMipwJBVV95cUxPTmJROFJrN1dqYVpKU182VzB5enlSSF92c3ZzMjVraDl3S0RNejVQendDS3B4M0cwQTZ1QXhHUm1ScC16b3lJQ1pXdmVVa3pVREdSQzFCR2EteFdGZXBCVGJjaC1oRkdQc3V0eUxfUE82RjUyMFFQaEJlT0pvR0xJcnYzZUc0Yk1yZ01UQUZuWGt2a1A5a3Rud3pmdTl6bUFKWWZrSm`4tTmFPS3FUd01ucDVfT0g3MXRSdHFDQ1FOQjBmN0pqT3FLMkhvbFZjT0NSM2ZFRF9XOFZhcEJGdzItbC15QXNTM2VSNWE0ZXM3anJ2RTVOZ1dWSTdaR091RmFJMC1sU2ZXUHBhUWtaZTlFeHJVeXZJbm9nMG9SWC1HTlVOYndPYVV3?oc=5" target="_blank" rel="noopener noreferrer">記憶體搶到 2033 年！三星、SK 海力士長約延至 7 年</a>
+                <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQN3JZTnVPNVZOeUNUQVZfMklRSDRVbXJFbDhPNlRMV3Z5ODF6MmtCVTNvTmYzOFMzY2pHU016QW5aQkN1Q21hejdLdHQ0TnUyVGYzVGNsWTNlbWV6ODBCWGl1UG9BdmZfSUZXbXE0SEI5ZDB5N1BlSjFfTk9mYVN0cFZ0MTFtU3ZMR0ZZZlBxXzZzRXc1SEhHSFJpVnBBSS1DT3Fj?oc=5" target="_blank" rel="noopener noreferrer">外資 12 月在 KOSPI 市場大舉拋售 11 兆韓元股份</a>
               </h3>
-              <p class="news-desc">受惠全球AI算力需求大爆發，三星與SK海力士等記憶體大廠的客戶長約訂單已大幅拉長至7年（甚至涵蓋至2033年），顯示AI記憶體結構性供不應求。</p>
+              <p class="news-desc">受全球資金結帳與 AI 類股震盪影響，外資 12 月在南韓 KOSPI 市場累計拋售金額高達 11 兆韓元，對大型權值股造成明顯提款壓力。</p>
             </div>
             <div class="news-footer">
-              <span>Yahoo股市 · 12/24 05:59</span>
-              <a class="read-link" href="https://news.google.com/rss/articles/CBMipwJBVV95cUxPTmJROFJrN1dqYVpKU182VzB5enlSSF92c3ZzMjVraDl3S0RNejVQendDS3B4M0cwQTZ1QXhHUm1ScC16b3lJQ1pXdmVVa3pVREdSQzFCR2EteFdGZXBCVGJjaC1oRkdQc3V0eUxfUE82RjUyMFFQaEJlT0pvR0xJcnYzZUc0Yk1yZ01UQUZuWGt2a1A5a3Rud3pmdTl6bUFKWWZrSm`4tTmFPS3FUd01ucDVfT0g3MXRSdHFDQ1FOQjBmN0pqT3FLMkhvbFZjT0NSM2ZFRF9XOFZhcEJGdzItbC15QXNTM2VSNWE0ZXM3anJ2RTVOZ1dWSTdaR091RmFJMC1sU2ZXUHBhUWtaZTlFeHJVeXZJbm9nMG9SWC1HTlVOYndPYVV3?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>Seoul Economic Daily · 12/26 15:32</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQN3JZTnVPNVZOeUNUQVZfMklRSDRVbXJFbDhPNlRMV3Z5ODF6MmtCVTNvTmYzOFMzY2pHU016QW5aQkN1Q21hejdLdHQ0TnUyVGYzVGNsWTNlbWV6ODBCWGl1UG9BdmZfSUZXbXE0SEI5ZDB5N1BlSjFfTk9mYVN0cFZ0MTFtU3ZMR0ZZZlBxXzZzRXc1SEhHSFJpVnBBSS1DT3Fj?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
-          <article class="news-card" data-search="經濟學人評選南韓經濟表現居全球第二，AI記憶體狂潮成最大推手 英國《經濟學人》最新評選指出，南韓在強勁的AI記憶體出口與半導體超級循環帶動下，經濟表現榮居全球第二名。 BigGo Finance 優於預期 總體經濟 記憶體 南韓">
+          <article class="news-card" data-search="南韓機構法人連續 9 個交易日買超 KOSPI，累計金額達 6 兆韓元 儘管外資大舉賣超，南韓本土機構法人展現承接力道，連續 9 個交易日站在買方，合計敲進約 6 兆韓元，有助於緩解指數跌幅。 Seoul Economic Daily 市場觀察 機構法人 韓股 南韓">
             <div>
               <div class="news-tags">
-                <span class="tag">優於預期</span>
+                <span class="tag">市場觀察</span>
                 
                 <span class="badge-sentiment chg-up">利多</span>
                 
                 
-                <span class="tag-sector">#總體經濟</span>
+                <span class="tag-sector">#機構法人</span>
                 
-                <span class="tag-sector">#記憶體</span>
+                <span class="tag-sector">#韓股</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9CV2w5dVdObmJCWTA0RjBHZWtwRTNfWXVKdEo3RmtTS3pfNjRackozQWVhc3ctUWJBX1FJaXVnaGFzSmJWS0ZlRU5laTBXcHAwSjVHVWtaY1haTjBDY1J5b3otR3laYUtaaERBTUtTR0F5Yzdzc1E?oc=5" target="_blank" rel="noopener noreferrer">經濟學人評選南韓經濟表現居全球第二，AI記憶體狂潮成最大推手</a>
+                <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxORWlBWkhhUnluWkZCOUdhT0toUkJFc3RKb29HUlFlRFhCUDhQNzdQZ3hmT1dTeEI3dkxaU0dENlJBMXBFYWtoREFFN19wU3VjcERhUzBrTm5TMmdGTHdUZXl1WVdNVE5obkZOQWVUQlF1UlI4WVpFSkh0Wk5nSFNBSUlRdjZOR3gtTW16b1NhNWxJZGFqMjB6LXVzTkItTXN5?oc=5" target="_blank" rel="noopener noreferrer">南韓機構法人連續 9 個交易日買超 KOSPI，累計金額達 6 兆韓元</a>
               </h3>
-              <p class="news-desc">英國《經濟學人》最新評選指出，南韓在強勁的AI記憶體出口與半導體超級循環帶動下，經濟表現榮居全球第二名。</p>
+              <p class="news-desc">儘管外資大舉賣超，南韓本土機構法人展現承接力道，連續 9 個交易日站在買方，合計敲進約 6 兆韓元，有助於緩解指數跌幅。</p>
             </div>
             <div class="news-footer">
-              <span>BigGo Finance · 12/25 02:23</span>
-              <a class="read-link" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9CV2w5dVdObmJCWTA0RjBHZWtwRTNfWXVKdEo3RmtTS3pfNjRackozQWVhc3ctUWJBX1FJaXVnaGFzSmJWS0ZlRU5laTBXcHAwSjVHVWtaY1haTjBDY1J5b3otR3laYUtaaERBTUtTR0F5Yzdzc1E?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>Seoul Economic Daily · 12/25 15:00</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxORWlBWkhhUnluWkZCOUdhT0toUkJFc3RKb29HUlFlRFhCUDhQNzdQZ3hmT1dTeEI3dkxaU0dENlJBMXBFYWtoREFFN19wU3VjcERhUzBrTm5TMmdGTHdUZXl1WVdNVE5obkZOQWVUQlF1UlI4WVpFSkh0Wk5nSFNBSUlRdjZOR3gtTW16b1NhNWxJZGFqMjB6LXVzTkItTXN5?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
@@ -2712,52 +2738,52 @@
           <span class="badge-sentiment chg-flat">中性</span>
           
         </div>
-        <p class="region-summary">印度股市受到美股科技股拉回與國際油價震盪（WTI原油80.93美元）影響，債市面臨近三週來首次週線下跌，銀行與NBFC面臨資金成本壓力。</p>
+        <p class="region-summary">印度央行最新公報警示食品通膨風險，市場預期車貸與房貸利率可能進一步走高。</p>
         <div class="news-grid">
           
-          <article class="news-card" data-search="油價飆升衝擊，印度公債創三週來首度週線下跌 受近期國際原油價格走高影響，印度公債市場面臨通膨憂慮升溫，錄得三週以來首次週線收黑。 The Economic Times 事件衝擊 能源 公債市場 印度">
+          <article class="news-card" data-search="印度央行公報警示食品通膨隱憂，房貸與車貸 EMI恐進一步攀升 印度儲備銀行（RBI）最新公報指出食品通膨壓力仍然存在，市場解讀這可能促使央行維持緊縮立場，推升民眾的房屋與汽車貸款等每月還款額（EMI）。 ETV Bharat 政策動向 印度銀行 房地產與汽車 印度">
             <div>
               <div class="news-tags">
-                <span class="tag">事件衝擊</span>
+                <span class="tag">政策動向</span>
                 
                 <span class="badge-sentiment chg-down">利空</span>
                 
                 
-                <span class="tag-sector">#能源</span>
+                <span class="tag-sector">#印度銀行</span>
                 
-                <span class="tag-sector">#公債市場</span>
+                <span class="tag-sector">#房地產與汽車</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMUl0X3Nxakhrc09SdW50NGpucDl1Qm9ENkRFQlFLUWNZMEcyVWFmV2ljcEMxaGVEejhiLVFBaUdDTF9BRnZFUzRMREN6SzZXaEtUdzhSVERCY0FQUmp6Q1Iwb3NRc0RYeFgzcjZ0OGUyTnoxTFBQcUVVeE1PWmJXcEtvT2lJNWpuM2k2MGwzRng4aGphTzE1eXZWd2NvbGxXMkRHOEU2bW51MWhEOWhiM21WRTBzOWcyZzlvVGQzZEhXd9IBxwFBVV95cUxPVWcyRFNmaENiZ1FEOEktY3pLSXNXbFBjM3lzS3NFRDI4ZkhpdGJFMnF6OV9EWEJwa0I3bFZQTDRqeU5rWjc4U1o5YWgtbm9ZSEx4Qno2QWVlVEFFbWkweUFGQXZqVDluc1YyNmpBeFhvNW45MkFDeUlFVjFEN0pqTE81bjZRVFdHUUIwRk1FR3BUVnZUcDlOUWFpLTBORmxTODlQal9OX192M1k0QlZzdWh6Q1UzbUJkMEoxTnkwb2xUSHhuQ19n?oc=5" target="_blank" rel="noopener noreferrer">油價飆升衝擊，印度公債創三週來首度週線下跌</a>
+                <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxNLWFuaGVQZ0hIY2ZQbDlZRjNJWXlveHAzckJHLUY5Z09IQmtHc3pLWUJfOElvQ2tsdXhpRURwZEplOXRQUFY3bGgwRGplVmZNMWE3bGMxdnJUYWJuVE5uNDJJYWxrSEVMTVRKaW16bWNaLUxOcEJMMXl2R3ctMUR5d2Ezbl9Pd19UYUw1ZnlUcGplNUZOdEdfMTlfWWRyeXdXbFhRRkpjX09IQVJsbWJ4di1iVnhxc2UwZ2p4ZlJDaUkzTkJzdm9vTmlUbkR5WDjSAdQBQVVfeXFMTzF0cWdqM3dhaFlQSmhkUFlQLVlsYzBKeUJ3bmM3VGFLWS0tamdLakJXSEN3ajEzWnZpc21LSkVEdy1PMzhzWHNicnRaUUQ0S2t3OGNOdzJGWU1qQVdheWhGZWxoX0ZRRzh6UUVpT0hXY2p0VW5sR3NiRkxnczlGYzFQb25wT1BZVDZWSExTUGRTN1drM1RfWlRxYkl6ZTUzM0NyMVZGTklUYldrdWJYWmFEU1R2SkVDYWxwVFEzbkE3bTVKR2hDVXpMUEtWR3A5djlaRTE?oc=5" target="_blank" rel="noopener noreferrer">印度央行公報警示食品通膨隱憂，房貸與車貸 EMI恐進一步攀升</a>
               </h3>
-              <p class="news-desc">受近期國際原油價格走高影響，印度公債市場面臨通膨憂慮升溫，錄得三週以來首次週線收黑。</p>
+              <p class="news-desc">印度儲備銀行（RBI）最新公報指出食品通膨壓力仍然存在，市場解讀這可能促使央行維持緊縮立場，推升民眾的房屋與汽車貸款等每月還款額（EMI）。</p>
             </div>
             <div class="news-footer">
-              <span>The Economic Times · 12/24 20:25</span>
-              <a class="read-link" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMUl0X3Nxakhrc09SdW50NGpucDl1Qm9ENkRFQlFLUWNZMEcyVWFmV2ljcEMxaGVEejhiLVFBaUdDTF9BRnZFUzRMREN6SzZXaEtUdzhSVERCY0FQUmp6Q1Iwb3NRc0RYeFgzcjZ0OGUyTnoxTFBQcUVVeE1PWmJXcEtvT2lJNWpuM2k2MGwzRng4aGphTzE1eXZWd2NvbGxXMkRHOEU2bW51MWhEOWhiM21WRTBzOWcyZzlvVGQzZEhXd9IBxwFBVV95cUxPVWcyRFNmaENiZ1FEOEktY3pLSXNXbFBjM3lzS3NFRDI4ZkhpdGJFMnF6OV9EWEJwa0I3bFZQTDRqeU5rWjc4U1o5YWgtbm9ZSEx4Qno2QWVlVEFFbWkweUFGQXZqVDluc1YyNmpBeFhvNW45MkFDeUlFVjFEN0pqTE81bjZRVFdHUUIwRk1FR3BUVnZUcDlOUWFpLTBORmxTODlQal9OX192M1k0QlZzdWh6Q1UzbUJkMEoxTnkwb2xUSHhuQ19n?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>ETV Bharat · 12/26 18:32</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxNLWFuaGVQZ0hIY2ZQbDlZRjNJWXlveHAzckJHLUY5Z09IQmtHc3pLWUJfOElvQ2tsdXhpRURwZEplOXRQUFY3bGgwRGplVmZNMWE3bGMxdnJUYWJuVE5uNDJJYWxrSEVMTVRKaW16bWNaLUxOcEJMMXl2R3ctMUR5d2Ezbl9Pd19UYUw1ZnlUcGplNUZOdEdfMTlfWWRyeXdXbFhRRkpjX09IQVJsbWJ4di1iVnhxc2UwZ2p4ZlJDaUkzTkJzdm9vTmlUbkR5WDjSAdQBQVVfeXFMTzF0cWdqM3dhaFlQSmhkUFlQLVlsYzBKeUJ3bmM3VGFLWS0tamdLakJXSEN3ajEzWnZpc21LSkVEdy1PMzhzWHNicnRaUUQ0S2t3OGNOdzJGWU1qQVdheWhGZWxoX0ZRRzh6UUVpT0hXY2p0VW5sR3NiRkxnczlGYzFQb25wT1BZVDZWSExTUGRTN1drM1RfWlRxYkl6ZTUzM0NyMVZGTklUYldrdWJYWmFEU1R2SkVDYWxwVFEzbkE3bTVKR2hDVXpMUEtWR3A5djlaRTE?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
-          <article class="news-card" data-search="廉價存款時代結束，印度銀行面臨利潤率壓縮挑戰 隨著低成本存款時代告終，印度各大商業銀行面臨日益嚴峻的淨利潤率（NIM）壓縮與資金成本上升壓力。 The Economic Times 市場觀察 金融業 銀行 印度">
+          <article class="news-card" data-search="達拉街本週展望：多頭能否在 2026 年最後一週重新奪回主導權？ Nifty 指數在假期縮短的交易週內下跌 448 點，接近全週低點收盤。面對歷史高點附近的強大阻力，市場關注多頭能否在今年最後一週收復失土。 財經快訊 市場觀察 印度股市 機構法人 印度">
             <div>
               <div class="news-tags">
                 <span class="tag">市場觀察</span>
                 
                 
-                <span class="tag-sector">#金融業</span>
+                <span class="tag-sector">#印度股市</span>
                 
-                <span class="tag-sector">#銀行</span>
+                <span class="tag-sector">#機構法人</span>
                 
               </div>
               <h3 class="news-title">
-                <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMWJFRzhKck9HcmxKRmFBYjNxdUxrYW9fWm9QeFdfeFpmc3p6elBXY1pWNThDMUlQRnNEYnctR1BxeW16LUhfOG40Y2k1UWp5WE12M1J5SExWeHhadkluM3BiZ1ZKUUN2aTFWd2Y2TVBmOGNJSGJVcnNTWUhBV0VhMHBKNDJtbE9jUzdfamU5aDlQYWpUMHRFeW90OEFCdkJ2UGFqa2s4UkRCVVN3YThfZXRnamMxaXUxNUhSbzdsVUFia2PSAcgBQVVfeXFMUGZTQ1VaY2ZSNGlTR1h1cVg4WlpqTFNaRDFzZU5VbmYtaUZwX1ZuZmF1ZnF1UUZhZzZGTzFnaVNId0xBazVOcEF3MnM1dkZnZjhOd3JvWmMtdXpvNGoxeGlYUVVLYV9BS1dtYVdPYmI4Mm41WWg0eEpCdVQ1M1dORHZRUjF6bF9MRGhqSk1fZ01VVGV3SnAxOGhUZERHQVM4Q2Jtbng4dTVfWkMtX0NySVpyVWhwUlpSM09NWmZZVlF0MzliZjJqNUU?oc=5" target="_blank" rel="noopener noreferrer">廉價存款時代結束，印度銀行面臨利潤率壓縮挑戰</a>
+                <a href="https://economictimes.indiatimes.com/markets/stocks/news/dalal-street-week-ahead-can-bulls-regain-control-in-final-week-of-2026/articleshow/137056695.cms" target="_blank" rel="noopener noreferrer">達拉街本週展望：多頭能否在 2026 年最後一週重新奪回主導權？</a>
               </h3>
-              <p class="news-desc">隨著低成本存款時代告終，印度各大商業銀行面臨日益嚴峻的淨利潤率（NIM）壓縮與資金成本上升壓力。</p>
+              <p class="news-desc">Nifty 指數在假期縮短的交易週內下跌 448 點，接近全週低點收盤。面對歷史高點附近的強大阻力，市場關注多頭能否在今年最後一週收復失土。</p>
             </div>
             <div class="news-footer">
-              <span>The Economic Times · 12/25 11:12</span>
-              <a class="read-link" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMWJFRzhKck9HcmxKRmFBYjNxdUxrYW9fWm9QeFdfeFpmc3p6elBXY1pWNThDMUlQRnNEYnctR1BxeW16LUhfOG40Y2k1UWp5WE12M1J5SExWeHhadkluM3BiZ1ZKUUN2aTFWd2Y2TVBmOGNJSGJVcnNTWUhBV0VhMHBKNDJtbE9jUzdfamU5aDlQYWpUMHRFeW90OEFCdkJ2UGFqa2s4UkRCVVN3YThfZXRnamMxaXUxNUhSbzdsVUFia2PSAcgBQVVfeXFMUGZTQ1VaY2ZSNGlTR1h1cVg4WlpqTFNaRDFzZU5VbmYtaUZwX1ZuZmF1ZnF1UUZhZzZGTzFnaVNId0xBazVOcEF3MnM1dkZnZjhOd3JvWmMtdXpvNGoxeGlYUVVLYV9BS1dtYVdPYmI4Mm41WWg0eEpCdVQ1M1dORHZRUjF6bF9MRGhqSk1fZ01VVGV3SnAxOGhUZERHQVM4Q2Jtbng4dTVfWkMtX0NySVpyVWhwUlpSM09NWmZZVlF0MzliZjJqNUU?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+              <span>財經快訊 · 12/26 17:37</span>
+              <a class="read-link" href="https://economictimes.indiatimes.com/markets/stocks/news/dalal-street-week-ahead-can-bulls-regain-control-in-final-week-of-2026/articleshow/137056695.cms" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
             </div>
           </article>
           
@@ -2768,11 +2794,35 @@
         <div class="region-header">
           <div class="region-title">🌐 大宗商品與匯率</div>
           
-          <span class="badge-sentiment chg-flat">中性</span>
+          <span class="badge-sentiment chg-up">偏多</span>
           
         </div>
-        <p class="region-summary">收錄 0 則最新財經動態。</p>
+        <p class="region-summary">美銀發布 2027 年大宗商品與總經預測，預期標普 500 先跌後漲，10 年期美債殖利率上看 5.6%。</p>
         <div class="news-grid">
+          
+          <article class="news-card" data-search="美銀預測2027美股、美元、黃金和原油：標普500恐先跌後漲、10年期美債殖利率上看5.6% 美國銀行發表 2027 年前瞻報告，預期標普 500 指數可能呈現先跌後漲走勢，10 年期美債殖利率不排除上看 5.6%，同時對黃金與原油走勢提出關鍵架構分析。 鉅亨網 市場觀察 大宗商品 總體經濟 大宗商品與匯率">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                <span class="badge-sentiment chg-up">利多</span>
+                
+                
+                <span class="tag-sector">#大宗商品</span>
+                
+                <span class="tag-sector">#總體經濟</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBmeG9wdVlxZDlkSFRXeUpvUDNrSGZMNFFxTFhBMzRxTUd1TFJhN2FIZ29xazlMeDQzVXhXOWc4bHZKRGRiWVcxaW53ZC1oVk0?oc=5" target="_blank" rel="noopener noreferrer">美銀預測2027美股、美元、黃金和原油：標普500恐先跌後漲、10年期美債殖利率上看5.6%</a>
+              </h3>
+              <p class="news-desc">美國銀行發表 2027 年前瞻報告，預期標普 500 指數可能呈現先跌後漲走勢，10 年期美債殖利率不排除上看 5.6%，同時對黃金與原油走勢提出關鍵架構分析。</p>
+            </div>
+            <div class="news-footer">
+              <span>鉅亨網 · 12/26 17:10</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBmeG9wdVlxZDlkSFRXeUpvUDNrSGZMNFFxTFhBMzRxTUd1TFJhN2FIZ29xazlMeDQzVXhXOWc4bHZKRGRiWVcxaW53ZC1oVk0?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
           
         </div>
       </div>
@@ -2781,7 +2831,7 @@
   </main>
 
   <footer>
-    <div>本晨報由 GitHub Actions 每日台北時間 08:00 自動更新 · 產生時間：2026/12/26 12:24 (UTC+8)</div>
+    <div>本晨報由 GitHub Actions 每日台北時間 08:00 自動更新 · 產生時間：2026/12/27 02:28 (UTC+8)</div>
     <div style="margin-top: 4px;">
       
       AI 分析引擎：Gemini（gemini-3.5-flash-lite）·
