@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>每日全球市場晨報 | {{ report_date }}</title>
+  <title>每日全球市場晨報（分析師版）| {{ report_date }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f3f5f9;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --border: #e2e8f0;
@@ -19,6 +19,8 @@
       --text-subtle: #64748b;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
       --radius: 16px;
       /* 預設台股習慣：紅漲綠跌 */
@@ -31,7 +33,6 @@
     }
 
     html[data-color-mode="us"] {
-      /* 國際習慣：綠漲紅跌 */
       --up: #16a34a;
       --up-bg: #f0fdf4;
       --down: #dc2626;
@@ -47,7 +48,9 @@
       --text-muted: #cbd5e1;
       --text-subtle: #94a3b8;
       --accent: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.15);
       --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
       --neutral-bg: rgba(148, 163, 184, 0.15);
     }
@@ -73,7 +76,6 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-
     a { color: inherit; text-decoration: none; }
 
     /* Top Header */
@@ -86,7 +88,7 @@
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -100,8 +102,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 900;
-      font-size: 1.08rem;
-      letter-spacing: 0.02em;
+      font-size: 1.06rem;
     }
     .brand-badge {
       width: 34px;
@@ -111,8 +112,16 @@
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
     .toolbar {
       display: flex;
@@ -126,7 +135,7 @@
       color: var(--text);
       border-radius: 10px;
       padding: 6px 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-family: inherit;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -137,23 +146,40 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 20px 60px;
+      padding: 22px 20px 60px;
     }
 
-    /* Hero */
+    /* Holiday Alert */
+    .stale-banner {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero + 30s TLDR */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #0c4a6e 100%);
       color: #fff;
       border-radius: 22px;
-      padding: 28px 30px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+      padding: 26px 28px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+      margin-bottom: 22px;
+    }
+    .hero-top {
       display: grid;
-      grid-template-columns: 1.6fr 0.9fr;
+      grid-template-columns: 1.65fr 0.95fr;
       gap: 24px;
       align-items: center;
-      margin-bottom: 24px;
     }
     .hero-meta {
       display: flex;
@@ -165,57 +191,132 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       padding: 4px 12px;
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+    .regime-pill {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .regime-on { background: rgba(34, 197, 94, 0.24); border-color: rgba(134, 239, 172, 0.5); }
+    .regime-off { background: rgba(239, 68, 68, 0.24); border-color: rgba(252, 165, 165, 0.5); }
+    .regime-mid { background: rgba(250, 204, 21, 0.22); border-color: rgba(253, 224, 71, 0.45); }
+
+    .verdict-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #38bdf8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
     }
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      margin: 0 0 6px;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
       font-weight: 900;
-      letter-spacing: 0.01em;
     }
     .hero-summary {
       margin: 0;
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 1rem;
-      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+      line-height: 1.72;
     }
 
-    /* Gauge Card inside Hero */
+    /* 30s KPI Strip */
+    .kpi-strip {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 3px;
+    }
+    .kpi-val {
+      font-size: 1.08rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-chg {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-up { color: #fca5a5; }
+    .kpi-down { color: #86efac; }
+    html[data-color-mode="us"] .kpi-up { color: #86efac; }
+    html[data-color-mode="us"] .kpi-down { color: #fca5a5; }
+    .kpi-flat { color: #cbd5e1; }
+
+    /* Gauge Card */
     .gauge-card {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 18px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       text-align: center;
       backdrop-filter: blur(8px);
     }
     .gauge-title {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.8);
-      margin-bottom: 4px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.82);
     }
     .gauge-label {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       margin-top: 2px;
     }
-    .gauge-reason {
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.84);
+    .gauge-breakdown {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.8);
       margin-top: 4px;
     }
+    .quant-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .quant-tag {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      color: rgba(255, 255, 255, 0.92);
+    }
 
-    /* Highlights Row */
+    /* Analyst Strategy Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
     }
     .card {
       background: var(--surface);
@@ -227,10 +328,42 @@
     .card-title {
       margin: 0 0 12px;
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pillar-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .pillar-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .pillar-text {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+    .sector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .sector-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      margin-right: 2px;
     }
     .bullet-list {
       margin: 0;
@@ -239,29 +372,83 @@
     }
     .bullet-list li {
       margin-bottom: 8px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
-    /* Market Ticker Section */
+    /* Calendar Table */
+    .cal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cal-item {
+      display: grid;
+      grid-template-columns: 118px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .cal-time {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .cal-title { font-weight: 700; }
+    .cal-why { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+    .imp-high { background: var(--up-bg); color: var(--up); }
+    .imp-mid { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Charts */
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 900;
-      margin: 28px 0 14px;
+      margin: 26px 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
+    .chart-wrap {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+    .chart-wrap-sm {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+
+    /* Market Quotes Grid */
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 8px;
+    }
     .group-label {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .session-pill {
+      font-size: 0.74rem;
       font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text-subtle);
-      margin: 14px 0 8px;
     }
     .ticker-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
       gap: 12px;
     }
     .ticker-card {
@@ -277,17 +464,34 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: var(--text-subtle);
       margin-bottom: 4px;
+    }
+    .date-chip {
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .date-stale {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: transparent;
+      font-weight: 700;
     }
     .ticker-name {
       font-weight: 700;
       font-size: 0.92rem;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
     }
     .ticker-price {
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
     }
@@ -296,20 +500,13 @@
       margin-top: 6px;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
     .chg-up { color: var(--up); background: var(--up-bg); }
     .chg-down { color: var(--down); background: var(--down-bg); }
     .chg-flat { color: var(--neutral); background: var(--neutral-bg); }
-
-    /* Chart Card */
-    .chart-wrap {
-      position: relative;
-      height: 360px;
-      width: 100%;
-    }
 
     /* Filter Bar */
     .filter-bar {
@@ -331,8 +528,8 @@
       color: var(--text-muted);
       border-radius: 999px;
       padding: 6px 14px;
-      font-size: 0.86rem;
-      font-weight: 500;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
       font-family: inherit;
@@ -348,17 +545,15 @@
       color: var(--text);
       border-radius: 999px;
       padding: 7px 16px;
-      font-size: 0.88rem;
-      min-width: 220px;
+      font-size: 0.87rem;
+      min-width: 240px;
       font-family: inherit;
       outline: none;
     }
     .search-input:focus { border-color: var(--accent); }
 
     /* Region Cards */
-    .region-section {
-      margin-bottom: 24px;
-    }
+    .region-section { margin-bottom: 22px; }
     .region-header {
       display: flex;
       align-items: center;
@@ -366,37 +561,37 @@
       gap: 12px;
       flex-wrap: wrap;
       padding-bottom: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
     .region-title {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 900;
       display: flex;
       align-items: center;
       gap: 8px;
     }
     .region-summary {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--text-muted);
       margin: 0 0 14px;
     }
     .badge-sentiment {
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
     .news-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
       gap: 14px;
     }
     .news-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -414,30 +609,39 @@
       flex-wrap: wrap;
     }
     .tag {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
     }
+    .tag-sector {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
     .news-title {
-      margin: 6px 0;
-      font-size: 1rem;
+      margin: 7px 0 6px;
+      font-size: 0.99rem;
       font-weight: 700;
       line-height: 1.45;
     }
     .news-title a:hover { color: var(--accent); text-decoration: underline; }
     .news-desc {
       margin: 0;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
     .news-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--text-subtle);
       padding-top: 8px;
       border-top: 1px dashed var(--border);
@@ -449,7 +653,7 @@
 
     footer {
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-subtle);
       padding: 24px 16px 40px;
       border-top: 1px solid var(--border);
@@ -458,10 +662,10 @@
 
     .hidden { display: none !important; }
 
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding: 22px; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .chart-wrap { height: 320px; }
+    @media (max-width: 960px) {
+      .hero-top { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .cal-item { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
 </head>
@@ -471,6 +675,7 @@
       <a class="brand" href="{{ base_prefix }}index.html">
         <span class="brand-badge">🌏</span>
         <span>每日全球市場晨報</span>
+        <span class="brand-sub">分析師實戰版</span>
       </a>
       <div class="toolbar">
         {% if archive %}
@@ -490,99 +695,233 @@
   </header>
 
   <main class="container">
-    <!-- Hero Banner -->
+    {% if us_stale %}
+    <div class="stale-banner">
+      ⚠️ 休市提醒：部分歐美主要市場最近交易日距今已逾 1 個工作日（可能逢週末或國定假日休市），下方報價卡均已標註實際收盤日期以供核對。
+    </div>
+    {% endif %}
+
+    <!-- Hero Banner + 30s TL;DR -->
     <section class="hero">
-      <div>
-        <div class="hero-meta">
-          <span class="pill">🗓️ {{ report_date }}</span>
-          <span class="pill">⏱️ 統計區間：{{ window_start_tw }} ～ {{ window_end_tw }} (台北)</span>
-          <span class="pill">📰 收錄 {{ total_articles }} 則重點</span>
+      <div class="hero-top">
+        <div>
+          <div class="hero-meta">
+            <span class="pill">🗓️ {{ report_date }}（台北）</span>
+            {% if digest.market_regime == "Risk-On" %}
+            <span class="pill regime-pill regime-on">🟢 {{ digest.market_regime }} · {{ digest.market_regime_zh }}</span>
+            {% elif digest.market_regime == "Risk-Off" %}
+            <span class="pill regime-pill regime-off">🔴 {{ digest.market_regime }} · {{ digest.market_regime_zh }}</span>
+            {% else %}
+            <span class="pill regime-pill regime-mid">🟡 {{ digest.market_regime }} · {{ digest.market_regime_zh }}</span>
+            {% endif %}
+            <span class="pill">📰 精選 {{ total_articles }} 則（不限 12 小時）</span>
+          </div>
+          <h1>全球股・債・匯 晨間策略簡報</h1>
+          {% if digest.one_line_verdict %}
+          <div class="verdict-box">⚡ 30 秒定調：{{ digest.one_line_verdict }}</div>
+          {% endif %}
+          <p class="hero-summary">{{ digest.headline_summary }}</p>
         </div>
-        <h1>全球主要市場晨間簡報</h1>
-        <p class="hero-summary">{{ digest.headline_summary }}</p>
+
+        <!-- Semi-Quantitative SVG Sentiment Gauge -->
+        <div class="gauge-card">
+          <div class="gauge-title">半量化市場情緒儀表（數據 + 新聞）</div>
+          <svg viewBox="0 0 220 122" width="205" height="114" aria-label="市場情緒分數">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22c55e" />
+                <stop offset="50%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#ef4444" />
+              </linearGradient>
+            </defs>
+            <path d="M 20 108 A 90 90 0 0 1 200 108" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="15" stroke-linecap="round"/>
+            <path d="M 20 108 A 90 90 0 0 1 200 108" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" opacity="0.92"/>
+            <g transform="translate(110,108) rotate({{ gauge_angle }})">
+              <line x1="0" y1="0" x2="0" y2="-72" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+              <circle cx="0" cy="0" r="6.5" fill="#ffffff" />
+            </g>
+            <text x="110" y="86" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">{{ gauge_score }}</text>
+          </svg>
+          <div class="gauge-label">{{ digest.overall_sentiment.label }}</div>
+          <div class="gauge-breakdown">
+            量化基準 {{ digest.overall_sentiment.base_score }}
+            {% if digest.overall_sentiment.ai_adjustment > 0 %}
+            · 新聞修正 +{{ digest.overall_sentiment.ai_adjustment }}
+            {% elif digest.overall_sentiment.ai_adjustment < 0 %}
+            · 新聞修正 {{ digest.overall_sentiment.ai_adjustment }}
+            {% else %}
+            · 新聞修正 0
+            {% endif %}
+          </div>
+          {% if digest.overall_sentiment.quant_factors %}
+          <div class="quant-tags">
+            {% for f in digest.overall_sentiment.quant_factors %}
+            <span class="quant-tag">{{ f }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
       </div>
 
-      <!-- Inline SVG Sentiment Gauge -->
-      <div class="gauge-card">
-        <div class="gauge-title">全球市場情緒儀表</div>
-        <svg viewBox="0 0 220 125" width="210" height="120" aria-label="市場情緒分數">
-          <defs>
-            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#22c55e" />
-              <stop offset="50%" stop-color="#facc15" />
-              <stop offset="100%" stop-color="#ef4444" />
-            </linearGradient>
-          </defs>
-          <!-- Track -->
-          <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="16" stroke-linecap="round"/>
-          <!-- Colored arc -->
-          <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="url(#gaugeGrad)" stroke-width="16" stroke-linecap="round" opacity="0.92"/>
-          <!-- Needle -->
-          <g transform="translate(110,110) rotate({{ gauge_angle }})">
-            <line x1="0" y1="0" x2="0" y2="-74" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
-            <circle cx="0" cy="0" r="7" fill="#ffffff" />
-          </g>
-          <text x="110" y="88" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">{{ gauge_score }}</text>
-        </svg>
-        <div class="gauge-label">{{ digest.overall_sentiment.label }}</div>
-        <div class="gauge-reason">{{ digest.overall_sentiment.reason }}</div>
+      <!-- 30s Key KPI Strip -->
+      {% if hero_kpis %}
+      <div class="kpi-strip">
+        {% for k in hero_kpis %}
+        <div class="kpi-pill">
+          <div class="kpi-head">
+            <span>{{ k.label }}</span>
+            <span>{{ k.trade_date }}{% if k.is_stale %} 休{% endif %}</span>
+          </div>
+          <div class="kpi-val">{{ k.price }}</div>
+          <div class="kpi-chg {% if k.direction == 'up' %}kpi-up{% elif k.direction == 'down' %}kpi-down{% else %}kpi-flat{% endif %}">
+            {{ k.change_display }}
+          </div>
+        </div>
+        {% endfor %}
       </div>
+      {% endif %}
     </section>
 
-    <!-- Key Takeaways & Watchpoints -->
+    <!-- Cross-Asset Linkage -->
+    {% if digest.cross_asset_analysis %}
+    <section class="card" style="margin-bottom: 20px;">
+      <h2 class="card-title">
+        <span>🔗 股・債・匯・商品 跨市場聯動解讀</span>
+        <span style="font-size: 0.78rem; font-weight: 500; color: var(--text-subtle);">{{ digest.overall_sentiment.reason }}</span>
+      </h2>
+      <div class="grid-3">
+        {% for item in digest.cross_asset_analysis %}
+        <div class="pillar-box">
+          <div class="pillar-title">{{ item.pillar }}</div>
+          <p class="pillar-text">{{ item.view }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- TW/Asia Pre-Market Outlook + Key Takeaways -->
     <section class="grid-2">
+      {% if digest.tw_asia_outlook %}
       <div class="card">
-        <h2 class="card-title">💡 本期核心重點</h2>
+        <h2 class="card-title">
+          <span>🇹🇼 亞股與台股 09:00 開盤前瞻</span>
+          <span class="badge-sentiment chg-flat">{{ digest.tw_asia_outlook.opening_bias }}</span>
+        </h2>
+        <p style="margin: 0 0 12px; font-size: 0.93rem; color: var(--text-muted);">
+          {{ digest.tw_asia_outlook.analysis }}
+        </p>
+        {% if digest.tw_asia_outlook.bullish_sectors %}
+        <div class="sector-row">
+          <span class="sector-label">潛在受惠：</span>
+          {% for s in digest.tw_asia_outlook.bullish_sectors %}
+          <span class="badge-sentiment chg-up">{{ s }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if digest.tw_asia_outlook.bearish_sectors %}
+        <div class="sector-row">
+          <span class="sector-label">潛在承壓：</span>
+          {% for s in digest.tw_asia_outlook.bearish_sectors %}
+          <span class="badge-sentiment chg-down">{{ s }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <div class="card">
+        <h2 class="card-title">💡 本期核心交易重點</h2>
         <ul class="bullet-list">
           {% for point in digest.key_takeaways %}
           <li>{{ point }}</li>
           {% endfor %}
         </ul>
       </div>
+    </section>
+
+    <!-- Economic & Earnings Calendar -->
+    {% if digest.calendar_events %}
+    <section class="card" style="margin-bottom: 22px;">
+      <h2 class="card-title">
+        <span>🗓️ 未來 24–72 小時財經行事曆與催化劑</span>
+        <span style="font-size: 0.78rem; font-weight: 500; color: var(--text-subtle);">時間均為台北時間</span>
+      </h2>
+      <div class="cal-list">
+        {% for ev in digest.calendar_events %}
+        <div class="cal-item">
+          <div class="cal-time">{{ ev.region_flag }} {{ ev.time_tw }}</div>
+          <div>
+            <div class="cal-title">{{ ev.event }}</div>
+            <div class="cal-why">{{ ev.why_it_matters }}</div>
+          </div>
+          <span class="badge-sentiment {% if ev.importance == '高' %}imp-high{% else %}imp-mid{% endif %}">
+            重要性：{{ ev.importance }}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- Split Charts: Overnight US/EU vs Previous-Day Asia -->
+    <section class="grid-2" style="margin-bottom: 22px;">
       <div class="card">
-        <h2 class="card-title">👀 今日關注焦點</h2>
-        <ul class="bullet-list">
-          {% for wp in digest.watchpoints %}
-          <li>{{ wp }}</li>
-          {% endfor %}
-        </ul>
+        <h2 class="card-title" style="margin-bottom: 10px;">
+          <span>🌙 隔夜歐美盤＆關鍵風向球（%）</span>
+          <span style="font-size: 0.75rem; font-weight: 500; color: var(--text-subtle);">括號內為實際交易日</span>
+        </h2>
+        <div class="chart-wrap">
+          <canvas id="overnightChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 10px;">
+          <span>☀️ 前日亞太主要股市收盤（%）</span>
+          <span style="font-size: 0.75rem; font-weight: 500; color: var(--text-subtle);">非隔夜，為前日收盤</span>
+        </h2>
+        <div class="chart-wrap">
+          <canvas id="asiaChart"></canvas>
+        </div>
       </div>
     </section>
 
-    <!-- Global Index Chart -->
-    <section class="card" style="margin-bottom: 24px;">
-      <div class="section-title" style="margin-top: 0;">
-        <span>📊 全球主要股市指數漲跌幅一覽（%）</span>
-        <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-subtle);">資料來源：Yahoo Finance</span>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="indicesChart"></canvas>
-      </div>
-    </section>
-
-    <!-- Market Quotes Grid -->
+    <!-- Market Quotes Board -->
     <section>
       <div class="section-title">
-        <span>📈 全球市場報價看板</span>
+        <span>📈 全球股・債・匯・商品 完整報價看板</span>
+        <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-subtle);">美債以殖利率(%)與基點(bps)顯示 · 資料來源：Yahoo Finance</span>
       </div>
       {% for grp in market_groups %}
-      <div class="group-label">{{ grp.group }}</div>
+      <div class="group-header">
+        <span class="group-label">{{ grp.group }}</span>
+        <span class="session-pill">{{ grp.session_tag }}</span>
+      </div>
       <div class="ticker-grid">
-        {% for item in grp['items'] %}
+        {% for item in grp['quotes'] %}
         <div class="ticker-card">
           <div class="ticker-top">
             <span>{{ item.flag }} {{ item.region }}</span>
-            <span>{{ item.symbol }}</span>
+            {% if item.trade_date %}
+            <span class="date-chip {% if item.is_stale %}date-stale{% endif %}">
+              {{ item.trade_date }}{% if item.is_stale %} 休市沿用{% else %} 收{% endif %}
+            </span>
+            {% endif %}
           </div>
-          <div class="ticker-name">{{ item.name }}</div>
+          <div class="ticker-name">
+            <span>{{ item.name }}</span>
+            {% if item.extra_badge %}
+            <span class="date-chip">{{ item.extra_badge }}</span>
+            {% endif %}
+          </div>
           <div class="ticker-price">{{ item.price }}</div>
           {% if item.available %}
-            {% if item.change_pct > 0 %}
-            <span class="ticker-chg chg-up">▲ +{{ "%.2f"|format(item.change_pct) }}%</span>
-            {% elif item.change_pct < 0 %}
-            <span class="ticker-chg chg-down">▼ {{ "%.2f"|format(item.change_pct) }}%</span>
+            {% if item.direction == "up" %}
+            <span class="ticker-chg chg-up">{{ item.change_display }}</span>
+            {% elif item.direction == "down" %}
+            <span class="ticker-chg chg-down">{{ item.change_display }}</span>
             {% else %}
-            <span class="ticker-chg chg-flat">0.00%</span>
+            <span class="ticker-chg chg-flat">{{ item.change_display }}</span>
             {% endif %}
           {% else %}
             <span class="ticker-chg chg-flat">暫無報價</span>
@@ -593,10 +932,10 @@
       {% endfor %}
     </section>
 
-    <!-- News Section -->
+    <!-- Global Curated News -->
     <section>
       <div class="section-title">
-        <span>🌍 各國最新市場消息（過去 12 小時）</span>
+        <span>🌍 各主要經濟體重點新聞（高權威去重・含預期差與產業標籤）</span>
       </div>
 
       <div class="filter-bar">
@@ -606,7 +945,7 @@
           <button class="tab" data-region="{{ reg.id }}" type="button">{{ reg.flag }} {{ reg.name }}</button>
           {% endfor %}
         </div>
-        <input class="search-input" id="searchInput" type="search" placeholder="🔎 搜尋關鍵字（如 台積電、Fed、黃金）…" />
+        <input class="search-input" id="searchInput" type="search" placeholder="🔎 搜尋關鍵字（如 台積電、美債、半導體、優於預期）…" />
       </div>
 
       {% for reg in digest.regions %}
@@ -624,15 +963,18 @@
         <p class="region-summary">{{ reg.summary }}</p>
         <div class="news-grid">
           {% for art in reg.articles %}
-          <article class="news-card" data-search="{{ art.title_zh }} {{ art.summary_zh }} {{ art.source }} {{ art.impact_tag }} {{ reg.name }}">
+          <article class="news-card" data-search="{{ art.title_zh }} {{ art.summary_zh }} {{ art.source }} {{ art.expectation_tag }} {{ art.sectors|join(' ') }} {{ reg.name }}">
             <div>
               <div class="news-tags">
-                <span class="tag">{{ art.impact_tag or "市場動態" }}</span>
+                <span class="tag">{{ art.expectation_tag or "市場觀察" }}</span>
                 {% if art.sentiment == "bullish" %}
                 <span class="badge-sentiment chg-up">利多</span>
                 {% elif art.sentiment == "bearish" %}
                 <span class="badge-sentiment chg-down">利空</span>
                 {% endif %}
+                {% for sec in art.sectors %}
+                <span class="tag-sector">#{{ sec }}</span>
+                {% endfor %}
               </div>
               <h3 class="news-title">
                 <a href="{{ art.url }}" target="_blank" rel="noopener noreferrer">{{ art.title_zh }}</a>
@@ -655,41 +997,41 @@
     <div>本晨報由 GitHub Actions 每日台北時間 08:00 自動更新 · 產生時間：{{ generated_at_tw }} (UTC+8)</div>
     <div style="margin-top: 4px;">
       {% if digest.ai_enabled %}
-      AI 摘要引擎：Gemini（{{ digest.model_used }}）·
+      AI 分析引擎：Gemini（{{ digest.model_used }}）·
       {% endif %}
-      本頁面內容僅供資訊參考，不構成任何投資建議。
+      本頁面內容僅供市場研究參考，不構成任何投資建議。
     </div>
   </footer>
 
   <script>
-    const chartData = {{ chart_data_json | safe }};
-    let chartInstance = null;
+    const chartsData = {{ charts_json | safe }};
+    let overnightChartInst = null;
+    let asiaChartInst = null;
 
     function getCssVar(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
-    function renderChart() {
-      const ctx = document.getElementById("indicesChart");
-      if (!ctx || !window.Chart) return;
+    function buildBarChart(canvasId, dataset, prevInst) {
+      const ctx = document.getElementById(canvasId);
+      if (!ctx || !window.Chart) return prevInst;
       const upColor = getCssVar("--up") || "#dc2626";
       const downColor = getCssVar("--down") || "#16a34a";
       const textColor = getCssVar("--text-muted") || "#475569";
       const gridColor = getCssVar("--border") || "#e2e8f0";
 
-      const colors = chartData.values.map(v => v >= 0 ? upColor : downColor);
-
-      if (chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(ctx, {
+      const colors = dataset.values.map(v => v >= 0 ? upColor : downColor);
+      if (prevInst) prevInst.destroy();
+      return new Chart(ctx, {
         type: "bar",
         data: {
-          labels: chartData.labels,
+          labels: dataset.labels,
           datasets: [{
             label: "漲跌幅 (%)",
-            data: chartData.values,
+            data: dataset.values,
             backgroundColor: colors,
             borderRadius: 6,
-            maxBarThickness: 22
+            maxBarThickness: 20
           }]
         },
         options: {
@@ -707,18 +1049,20 @@
           scales: {
             x: {
               grid: { color: gridColor },
-              ticks: {
-                color: textColor,
-                callback: (v) => `${v}%`
-              }
+              ticks: { color: textColor, callback: (v) => `${v}%` }
             },
             y: {
               grid: { display: false },
-              ticks: { color: textColor, font: { family: "Noto Sans TC", size: 12, weight: "600" } }
+              ticks: { color: textColor, font: { family: "Noto Sans TC", size: 11.5, weight: "600" } }
             }
           }
         }
       });
+    }
+
+    function renderAllCharts() {
+      overnightChartInst = buildBarChart("overnightChart", chartsData.overnight, overnightChartInst);
+      asiaChartInst = buildBarChart("asiaChart", chartsData.asia, asiaChartInst);
     }
 
     // 主題切換
@@ -732,7 +1076,7 @@
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("news-theme", next);
       themeBtn.textContent = next === "dark" ? "☀️ 淺色" : "🌙 深色";
-      renderChart();
+      renderAllCharts();
     });
 
     // 漲跌配色切換（紅漲綠跌 / 綠漲紅跌）
@@ -746,7 +1090,7 @@
       document.documentElement.setAttribute("data-color-mode", next);
       localStorage.setItem("news-color-mode", next);
       colorModeBtn.textContent = next === "tw" ? "紅漲綠跌" : "綠漲紅跌";
-      renderChart();
+      renderAllCharts();
     });
 
     // 區域篩選與關鍵字搜尋
@@ -786,8 +1130,7 @@
     });
 
     searchInput.addEventListener("input", applyFilters);
-
-    renderChart();
+    renderAllCharts();
   </script>
 </body>
 </html>
