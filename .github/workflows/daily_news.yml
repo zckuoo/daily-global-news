@@ -3,7 +3,7 @@ name: Daily Global Market News
 on:
   schedule:
     # 每天 UTC 09:30 執行 = 台北時間 (UTC+8) 17:30（刻意避開 UTC 00:00 整點排隊高峰，確保 08:00 前完成部署）
-    - cron: '30 9 * * *'
+    - cron: '30 12 * * *'
   # 允許在 GitHub Actions 頁面手動點擊「Run workflow」立即測試
   workflow_dispatch:
 
