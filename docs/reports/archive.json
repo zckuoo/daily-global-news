@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2026-12-27",
+    "file": "reports/2026-12-27.html",
+    "headline": "已更新全球股債匯核心報價與最新各國快訊（目前為備援模式，待 Gemini API 連線後顯示深度策略解讀）。",
+    "sentiment_label": "謹慎偏多",
+    "score": 59
+  },
+  {
+    "date": "2026-12-26",
+    "file": "reports/2026-12-26.html",
+    "headline": "美股四大指數續揚、VIX持穩低檔，台股在AI護國神山強勢帶動下蓄勢挑戰前高。",
+    "sentiment_label": "謹慎偏多",
+    "score": 62
+  }
+]
