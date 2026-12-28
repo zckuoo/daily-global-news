@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-28",
+    "file": "reports/2026-12-28.html",
+    "headline": "台股封關週交投震盪，關注AI晶片管制法案落實與外資動向。",
+    "sentiment_label": "中性震盪",
+    "score": 55
+  },
+  {
     "date": "2026-12-27",
     "file": "reports/2026-12-27.html",
     "headline": "已更新全球股債匯核心報價與最新各國快訊（目前為備援模式，待 Gemini API 連線後顯示深度策略解讀）。",
