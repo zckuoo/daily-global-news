@@ -1,0 +1,3217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-color-mode="tw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日全球市場晨報（分析師版）| 2026-12-29</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+      /* 預設台股習慣：紅漲綠跌 */
+      --up: #dc2626;
+      --up-bg: #fef2f2;
+      --down: #16a34a;
+      --down-bg: #f0fdf4;
+      --neutral: #64748b;
+      --neutral-bg: #f1f5f9;
+    }
+
+    html[data-color-mode="us"] {
+      --up: #16a34a;
+      --up-bg: #f0fdf4;
+      --down: #dc2626;
+      --down-bg: #fef2f2;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #1f2937;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.15);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --neutral-bg: rgba(148, 163, 184, 0.15);
+    }
+    html[data-theme="dark"][data-color-mode="tw"] {
+      --up-bg: rgba(239, 68, 68, 0.16);
+      --down-bg: rgba(34, 197, 94, 0.16);
+      --up: #f87171;
+      --down: #4ade80;
+    }
+    html[data-theme="dark"][data-color-mode="us"] {
+      --up-bg: rgba(34, 197, 94, 0.16);
+      --down-bg: rgba(239, 68, 68, 0.16);
+      --up: #4ade80;
+      --down: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.06rem;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn, .select-archive {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover, .select-archive:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    /* Holiday Alert */
+    .stale-banner {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero + 30s TLDR */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #0c4a6e 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+      margin-bottom: 22px;
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.65fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+    .regime-pill {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .regime-on { background: rgba(34, 197, 94, 0.24); border-color: rgba(134, 239, 172, 0.5); }
+    .regime-off { background: rgba(239, 68, 68, 0.24); border-color: rgba(252, 165, 165, 0.5); }
+    .regime-mid { background: rgba(250, 204, 21, 0.22); border-color: rgba(253, 224, 71, 0.45); }
+
+    .verdict-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #38bdf8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 900;
+    }
+    .hero-summary {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+      line-height: 1.72;
+    }
+
+    /* 30s KPI Strip */
+    .kpi-strip {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+    }
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 3px;
+    }
+    .kpi-val {
+      font-size: 1.08rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-chg {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-up { color: #fca5a5; }
+    .kpi-down { color: #86efac; }
+    html[data-color-mode="us"] .kpi-up { color: #86efac; }
+    html[data-color-mode="us"] .kpi-down { color: #fca5a5; }
+    .kpi-flat { color: #cbd5e1; }
+
+    /* Gauge Card */
+    .gauge-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .gauge-title {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .gauge-label {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .gauge-breakdown {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 4px;
+    }
+    .quant-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .quant-tag {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Analyst Strategy Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pillar-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .pillar-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .pillar-text {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+    .sector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .sector-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      margin-right: 2px;
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-muted);
+    }
+    .bullet-list li {
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* Calendar Table */
+    .cal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cal-item {
+      display: grid;
+      grid-template-columns: 118px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .cal-time {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .cal-title { font-weight: 700; }
+    .cal-why { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+    .imp-high { background: var(--up-bg); color: var(--up); }
+    .imp-mid { background: var(--neutral-bg); color: var(--neutral); }
+
+    /* Charts */
+    .section-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      margin: 26px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+    .chart-wrap-sm {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+
+    /* Market Quotes Grid */
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 8px;
+    }
+    .group-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .session-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-subtle);
+    }
+    .ticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+      gap: 12px;
+    }
+    .ticker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+    }
+    .ticker-card:hover { transform: translateY(-2px); }
+    .ticker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+    }
+    .date-chip {
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .date-stale {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .ticker-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .ticker-price {
+      font-size: 1.14rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .ticker-chg {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .chg-up { color: var(--up); background: var(--up-bg); }
+    .chg-down { color: var(--down); background: var(--down-bg); }
+    .chg-flat { color: var(--neutral); background: var(--neutral-bg); }
+
+    /* Mini Sparkline inside Ticker Card */
+    .spark-wrap {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .spark-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-subtle);
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .spark-svg {
+      display: block;
+      width: 100%;
+      height: 36px;
+      overflow: visible;
+    }
+    .spark-up { color: var(--up); }
+    .spark-down { color: var(--down); }
+    .spark-flat { color: var(--neutral); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .tab.active, .tab:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.87rem;
+      min-width: 240px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Region Cards */
+    .region-section { margin-bottom: 22px; }
+    .region-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .region-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .region-summary {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+    .badge-sentiment {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 14px;
+    }
+    .news-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .news-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .news-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag-sector {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .news-title {
+      margin: 7px 0 6px;
+      font-size: 0.99rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .news-title a:hover { color: var(--accent); text-decoration: underline; }
+    .news-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .news-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      color: var(--text-subtle);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .read-link {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.81rem;
+      color: var(--text-subtle);
+      padding: 24px 16px 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .hero-top { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .cal-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">🌏</span>
+        <span>每日全球市場晨報</span>
+        <span class="brand-sub">分析師實戰版</span>
+      </a>
+      <div class="toolbar">
+        
+        <select class="select-archive" aria-label="切換過往晨報" onchange="if(this.value) location.href=this.value">
+          <option value="">📅 歷史存檔（共 4 期）</option>
+          
+          <option value="../reports/2026-12-29.html" selected>
+            2026-12-29 · 謹慎偏多 (58)
+          </option>
+          
+          <option value="../reports/2026-12-28.html" >
+            2026-12-28 · 中性震盪 (52)
+          </option>
+          
+          <option value="../reports/2026-12-27.html" >
+            2026-12-27 · 謹慎偏多 (59)
+          </option>
+          
+          <option value="../reports/2026-12-26.html" >
+            2026-12-26 · 謹慎偏多 (62)
+          </option>
+          
+        </select>
+        
+        <button class="btn" id="colorModeBtn" type="button" title="切換漲跌顏色習慣">紅漲綠跌</button>
+        <button class="btn" id="themeBtn" type="button" title="切換深淺色主題">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+
+    <!-- Hero Banner + 30s TL;DR -->
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-meta">
+            <span class="pill">🗓️ 2026-12-29（台北）</span>
+            
+            <span class="pill regime-pill regime-mid">🟡 Neutral · 震盪觀望</span>
+            
+            <span class="pill">📰 精選 23 則（不限 12 小時）</span>
+          </div>
+          <h1>全球股・債・匯 晨間策略簡報</h1>
+          
+          <div class="verdict-box">⚡ 30 秒定調：費半逆勢走揚抵銷美股跌勢，台股維持高檔震盪、聚焦AI核心供應鏈。</div>
+          
+          <p class="hero-summary">美股四大指數因空襲古巴等地緣局勢與長假前效應多數收黑，但費半逆勢上漲0.84%。美債10年期殖利率微升至5.04%，美元指數升至106.39壓抑非美貨幣。亞股整體在年末交投平淡中呈現個別題材輪動與低接買盤。</p>
+        </div>
+
+        <!-- Semi-Quantitative SVG Sentiment Gauge -->
+        <div class="gauge-card">
+          <div class="gauge-title">半量化市場情緒儀表（數據 + 新聞）</div>
+          <svg viewBox="0 0 220 122" width="205" height="114" aria-label="市場情緒分數">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22c55e" />
+                <stop offset="50%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#ef4444" />
+              </linearGradient>
+            </defs>
+            <path d="M 20 108 A 90 90 0 0 1 200 108" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="15" stroke-linecap="round"/>
+            <path d="M 20 108 A 90 90 0 0 1 200 108" fill="none" stroke="url(#gaugeGrad)" stroke-width="15" stroke-linecap="round" opacity="0.92"/>
+            <g transform="translate(110,108) rotate(14.4)">
+              <line x1="0" y1="0" x2="0" y2="-72" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+              <circle cx="0" cy="0" r="6.5" fill="#ffffff" />
+            </g>
+            <text x="110" y="86" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">58</text>
+          </svg>
+          <div class="gauge-label">謹慎偏多</div>
+          <div class="gauge-breakdown">
+            量化基準 60
+            
+            · 新聞修正 -2
+            
+          </div>
+          
+          <div class="quant-tags">
+            
+            <span class="quant-tag">VIX 15.43（低波動平穩）</span>
+            
+            <span class="quant-tag">美股四大指數 1 漲 3 跌（均 +0.05%）</span>
+            
+            <span class="quant-tag">10Y 美債 5.04%（+0.8 bps）</span>
+            
+            <span class="quant-tag">TSM ADR -0.02%</span>
+            
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- 30s Key KPI Strip -->
+      
+      <div class="kpi-strip">
+        
+        <div class="kpi-pill">
+          <div class="kpi-head">
+            <span>S&amp;P 500</span>
+            <span>12/28</span>
+          </div>
+          <div class="kpi-val">7,418.97</div>
+          <div class="kpi-chg kpi-down">
+            ▼ -0.16%
+          </div>
+        </div>
+        
+        <div class="kpi-pill">
+          <div class="kpi-head">
+            <span>費城半導體</span>
+            <span>12/28</span>
+          </div>
+          <div class="kpi-val">9,825.07</div>
+          <div class="kpi-chg kpi-up">
+            ▲ +0.84%
+          </div>
+        </div>
+        
+        <div class="kpi-pill">
+          <div class="kpi-head">
+            <span>台積電 ADR</span>
+            <span>12/28</span>
+          </div>
+          <div class="kpi-val">348.03</div>
+          <div class="kpi-chg kpi-down">
+            ▼ -0.02%
+          </div>
+        </div>
+        
+        <div class="kpi-pill">
+          <div class="kpi-head">
+            <span>10Y 美債</span>
+            <span>12/28</span>
+          </div>
+          <div class="kpi-val">5.04%</div>
+          <div class="kpi-chg kpi-up">
+            ▲ +0.8 bps
+          </div>
+        </div>
+        
+        <div class="kpi-pill">
+          <div class="kpi-head">
+            <span>VIX 恐慌</span>
+            <span>12/28</span>
+          </div>
+          <div class="kpi-val">15.43</div>
+          <div class="kpi-chg kpi-up">
+            ▲ +0.61 (+4.12%)
+          </div>
+        </div>
+        
+        <div class="kpi-pill">
+          <div class="kpi-head">
+            <span>美元/台幣</span>
+            <span>12/29</span>
+          </div>
+          <div class="kpi-val">33.04</div>
+          <div class="kpi-chg kpi-up">
+            ▲ +0.17%
+          </div>
+        </div>
+        
+      </div>
+      
+    </section>
+
+    <!-- Cross-Asset Linkage -->
+    
+    <section class="card" style="margin-bottom: 20px;">
+      <h2 class="card-title">
+        <span>🔗 股・債・匯・商品 跨市場聯動解讀</span>
+        <span style="font-size: 0.78rem; font-weight: 500; color: var(--text-subtle);">VIX維持在15.43之平穩區間，但川普對古巴軍事行動引發短線地緣風險，且美債10年期殖利率站穩5%大關，稍微壓抑風險資產情緒。</span>
+      </h2>
+      <div class="grid-3">
+        
+        <div class="pillar-box">
+          <div class="pillar-title">股市主線</div>
+          <p class="pillar-text">美股主要指數在年終最後交易週開局平淡，科技巨頭小幅回檔，但費城半導體指數逆勢揚升0.84%，反映半導體硬體需求依然穩健，資金呈現防禦與價值型輪動。</p>
+        </div>
+        
+        <div class="pillar-box">
+          <div class="pillar-title">債市定價</div>
+          <p class="pillar-text">10年期美債殖利率微幅走揚至5.04%，維持在5%高檔震盪，反映市場對2027年高利率延續及通膨黏性的定價，持續對高估值無獲利成長股形成估值天花板。</p>
+        </div>
+        
+        <div class="pillar-box">
+          <div class="pillar-title">匯率與商品</div>
+          <p class="pillar-text">美元指數攀升至106.39，日圓失守162大關逼近干預警戒線；黃金與原油同步小跌，銅期貨則逆勢上漲0.56%，顯示避險買盤相對克制，大宗商品偏向供需基本面定價。</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <!-- TW/Asia Pre-Market Outlook + Key Takeaways -->
+    <section class="grid-2">
+      
+      <div class="card">
+        <h2 class="card-title">
+          <span>🇹🇼 亞股與台股 09:00 開盤前瞻</span>
+          <span class="badge-sentiment chg-flat">區間震盪</span>
+        </h2>
+        <p style="margin: 0 0 12px; font-size: 0.93rem; color: var(--text-muted);">
+          台積電ADR微跌0.02%近乎持平，輝達小漲0.01%，但費半上漲0.84%提供電子權值股下檔支撐。考量美元兌台幣走升至33.04元及美債殖利率維持5%高位，台股09:00開盤預估呈箱型整理、類股輪動架構。
+        </p>
+        
+        <div class="sector-row">
+          <span class="sector-label">潛在受惠：</span>
+          
+          <span class="badge-sentiment chg-up">晶圓代工</span>
+          
+          <span class="badge-sentiment chg-up">AI伺服器供應鏈</span>
+          
+        </div>
+        
+        
+        <div class="sector-row">
+          <span class="sector-label">潛在承壓：</span>
+          
+          <span class="badge-sentiment chg-down">高負債族群</span>
+          
+          <span class="badge-sentiment chg-down">高息地產類股</span>
+          
+        </div>
+        
+      </div>
+      
+
+      <div class="card">
+        <h2 class="card-title">💡 本期核心交易重點</h2>
+        <ul class="bullet-list">
+          
+          <li>美軍空襲古巴引發短線地緣避險，美元指數彈升至106.39，但商品市場反應溫和未見全面恐慌。</li>
+          
+          <li>費半指數逆勢揚升0.84%收於9,825點，帶動台韓半導體族群在年末高檔具備基本面支撐。</li>
+          
+          <li>日圓貶破162.69逼近163關卡，日本央行升息預期與官方匯市干預警戒線成為亞幣焦點。</li>
+          
+        </ul>
+      </div>
+    </section>
+
+    <!-- Economic & Earnings Calendar -->
+    
+    <section class="card" style="margin-bottom: 22px;">
+      <h2 class="card-title">
+        <span>🗓️ 未來 24–72 小時財經行事曆與催化劑</span>
+        <span style="font-size: 0.78rem; font-weight: 500; color: var(--text-subtle);">時間均為台北時間</span>
+      </h2>
+      <div class="cal-list">
+        
+        <div class="cal-item">
+          <div class="cal-time">🇺🇸 12/30 22:45</div>
+          <div>
+            <div class="cal-title">美國芝加哥PMI</div>
+            <div class="cal-why">評估美國中西部製造業活動是否持續維持擴張或加速放緩。</div>
+          </div>
+          <span class="badge-sentiment imp-mid">
+            重要性：中
+          </span>
+        </div>
+        
+        <div class="cal-item">
+          <div class="cal-time">🇨🇳 12/31 09:30</div>
+          <div>
+            <div class="cal-title">中國官方製造業與非製造業PMI</div>
+            <div class="cal-why">觀察年末經濟復甦動能及先前刺激政策對產業實體需求的傳導力道。</div>
+          </div>
+          <span class="badge-sentiment imp-high">
+            重要性：高
+          </span>
+        </div>
+        
+        <div class="cal-item">
+          <div class="cal-time">🇺🇸 本週焦點</div>
+          <div>
+            <div class="cal-title">FOMC 12月貨幣政策會議紀要</div>
+            <div class="cal-why">探尋聯準會官員對於2027年利率路徑、抗通膨進展與縮表節奏的最新態度。</div>
+          </div>
+          <span class="badge-sentiment imp-high">
+            重要性：高
+          </span>
+        </div>
+        
+      </div>
+    </section>
+    
+
+    <!-- Split Charts: Overnight US/EU vs Previous-Day Asia -->
+    <section class="grid-2" style="margin-bottom: 22px;">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 10px;">
+          <span>🌙 隔夜歐美盤＆關鍵風向球（%）</span>
+          <span style="font-size: 0.75rem; font-weight: 500; color: var(--text-subtle);">括號內為實際交易日</span>
+        </h2>
+        <div class="chart-wrap">
+          <canvas id="overnightChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 10px;">
+          <span>☀️ 前日亞太主要股市收盤（%）</span>
+          <span style="font-size: 0.75rem; font-weight: 500; color: var(--text-subtle);">非隔夜，為前日收盤</span>
+        </h2>
+        <div class="chart-wrap">
+          <canvas id="asiaChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market Quotes Board -->
+    <section>
+      <div class="section-title">
+        <span>📈 全球股・債・匯・商品 完整報價看板</span>
+        <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-subtle);">美債以殖利率(%)與基點(bps)顯示 · 資料來源：Yahoo Finance</span>
+      </div>
+      
+      <div class="group-header">
+        <span class="group-label">🇺🇸 隔夜美股與關鍵風向球</span>
+        <span class="session-pill">隔夜美盤</span>
+      </div>
+      <div class="ticker-grid">
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 美國</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>S&amp;P 500</span>
+            
+          </div>
+          <div class="ticker-price">7,418.97</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.16%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+1.0%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="S&amp;P 500近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-us_core-1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,8.5 11.1,5.4 19.2,5.5 27.3,5.3 35.4,11.0 43.5,14.9 51.6,13.1 59.7,13.0 67.8,24.0 75.9,23.0 84.1,27.3 92.2,32.0 100.3,27.8 108.4,16.2 116.5,10.8 124.6,8.3 132.7,9.9 140.8,6.7 148.9,4.0 157.0,4.6 157.0,35.0" fill="url(#sg-us_core-1)" />
+              <polyline points="3.0,8.5 11.1,5.4 19.2,5.5 27.3,5.3 35.4,11.0 43.5,14.9 51.6,13.1 59.7,13.0 67.8,24.0 75.9,23.0 84.1,27.3 92.2,32.0 100.3,27.8 108.4,16.2 116.5,10.8 124.6,8.3 132.7,9.9 140.8,6.7 148.9,4.0 157.0,4.6" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="4.6" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 美國</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>那斯達克</span>
+            
+          </div>
+          <div class="ticker-price">25,090.63</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.38%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+2.5%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="那斯達克近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-us_core-2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,13.5 11.1,9.2 19.2,10.7 27.3,9.6 35.4,17.5 43.5,22.3 51.6,19.6 59.7,19.1 67.8,28.9 75.9,25.5 84.1,29.3 92.2,32.0 100.3,27.4 108.4,14.3 116.5,8.0 124.6,6.3 132.7,9.9 140.8,6.1 148.9,4.0 157.0,5.3 157.0,35.0" fill="url(#sg-us_core-2)" />
+              <polyline points="3.0,13.5 11.1,9.2 19.2,10.7 27.3,9.6 35.4,17.5 43.5,22.3 51.6,19.6 59.7,19.1 67.8,28.9 75.9,25.5 84.1,29.3 92.2,32.0 100.3,27.4 108.4,14.3 116.5,8.0 124.6,6.3 132.7,9.9 140.8,6.1 148.9,4.0 157.0,5.3" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="5.3" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 美國</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>道瓊工業</span>
+            
+          </div>
+          <div class="ticker-price">50,481.92</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.11%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-0.7%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="道瓊工業近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-us_core-3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,7.4 11.1,6.5 19.2,4.0 27.3,4.8 35.4,7.9 43.5,10.6 51.6,8.1 59.7,8.1 67.8,20.7 75.9,21.9 84.1,25.8 92.2,32.0 100.3,30.4 108.4,22.0 116.5,17.3 124.6,15.5 132.7,15.7 140.8,13.1 148.9,9.7 157.0,10.1 157.0,35.0" fill="url(#sg-us_core-3)" />
+              <polyline points="3.0,7.4 11.1,6.5 19.2,4.0 27.3,4.8 35.4,7.9 43.5,10.6 51.6,8.1 59.7,8.1 67.8,20.7 75.9,21.9 84.1,25.8 92.2,32.0 100.3,30.4 108.4,22.0 116.5,17.3 124.6,15.5 132.7,15.7 140.8,13.1 148.9,9.7 157.0,10.1" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="10.1" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 美國</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>費城半導體</span>
+            
+          </div>
+          <div class="ticker-price">9,825.07</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.84%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+4.1%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="費城半導體近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-us_core-4" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,19.1 11.1,10.2 19.2,15.4 27.3,7.8 35.4,20.6 43.5,28.1 51.6,29.2 59.7,23.3 67.8,32.0 75.9,24.5 84.1,30.2 92.2,31.1 100.3,20.5 108.4,4.3 116.5,4.0 124.6,5.4 132.7,14.6 140.8,11.3 148.9,13.0 157.0,11.4 157.0,35.0" fill="url(#sg-us_core-4)" />
+              <polyline points="3.0,19.1 11.1,10.2 19.2,15.4 27.3,7.8 35.4,20.6 43.5,28.1 51.6,29.2 59.7,23.3 67.8,32.0 75.9,24.5 84.1,30.2 92.2,31.1 100.3,20.5 108.4,4.3 116.5,4.0 124.6,5.4 132.7,14.6 140.8,11.3 148.9,13.0 157.0,11.4" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="11.4" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇹🇼 台股風向</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>台積電 ADR</span>
+            
+          </div>
+          <div class="ticker-price">348.03</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.02%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-4.7%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="台積電 ADR近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-us_core-5" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,10.0 11.1,4.0 19.2,7.5 27.3,5.0 35.4,13.2 43.5,21.2 51.6,22.7 59.7,21.0 67.8,28.9 75.9,25.8 84.1,29.3 92.2,32.0 100.3,24.6 108.4,13.8 116.5,14.7 124.6,13.3 132.7,18.4 140.8,17.1 148.9,17.9 157.0,17.9 157.0,35.0" fill="url(#sg-us_core-5)" />
+              <polyline points="3.0,10.0 11.1,4.0 19.2,7.5 27.3,5.0 35.4,13.2 43.5,21.2 51.6,22.7 59.7,21.0 67.8,28.9 75.9,25.8 84.1,29.3 92.2,32.0 100.3,24.6 108.4,13.8 116.5,14.7 124.6,13.3 132.7,18.4 140.8,17.1 148.9,17.9 157.0,17.9" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="17.9" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🤖 AI 指標</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>輝達 NVDA</span>
+            
+          </div>
+          <div class="ticker-price">141.85</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.01%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-7.0%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="輝達 NVDA近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-us_core-6" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,7.1 11.1,4.0 19.2,7.7 27.3,8.6 35.4,17.4 43.5,23.3 51.6,24.0 59.7,21.8 67.8,27.3 75.9,25.8 84.1,28.7 92.2,32.0 100.3,29.0 108.4,18.1 116.5,15.6 124.6,15.4 132.7,20.3 140.8,15.9 148.9,15.1 157.0,15.1 157.0,35.0" fill="url(#sg-us_core-6)" />
+              <polyline points="3.0,7.1 11.1,4.0 19.2,7.7 27.3,8.6 35.4,17.4 43.5,23.3 51.6,24.0 59.7,21.8 67.8,27.3 75.9,25.8 84.1,28.7 92.2,32.0 100.3,29.0 108.4,18.1 116.5,15.6 124.6,15.4 132.7,20.3 140.8,15.9 148.9,15.1 157.0,15.1" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="15.1" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 盤後/期貨</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>S&amp;P 500 期貨</span>
+            
+          </div>
+          <div class="ticker-price">7,477.75</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.22%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+1.7%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="S&amp;P 500 期貨近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-us_core-7" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,10.7 11.1,7.7 19.2,7.7 27.3,7.7 35.4,12.9 43.5,16.4 51.6,14.9 59.7,14.8 67.8,24.8 75.9,24.0 84.1,27.6 92.2,32.0 100.3,28.6 108.4,18.0 116.5,17.1 124.6,7.7 132.7,9.2 140.8,6.5 148.9,4.0 157.0,4.8 157.0,35.0" fill="url(#sg-us_core-7)" />
+              <polyline points="3.0,10.7 11.1,7.7 19.2,7.7 27.3,7.7 35.4,12.9 43.5,16.4 51.6,14.9 59.7,14.8 67.8,24.8 75.9,24.0 84.1,27.6 92.2,32.0 100.3,28.6 108.4,18.0 116.5,17.1 124.6,7.7 132.7,9.2 140.8,6.5 148.9,4.0 157.0,4.8" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="4.8" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 盤後/期貨</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>那指 100 期貨</span>
+            
+          </div>
+          <div class="ticker-price">28,192.75</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.28%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+4.0%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="那指 100 期貨近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-us_core-8" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,17.0 11.1,11.9 19.2,13.5 27.3,10.8 35.4,18.8 43.5,23.8 51.6,21.3 59.7,19.4 67.8,29.0 75.9,25.6 84.1,29.4 92.2,32.0 100.3,26.4 108.4,13.8 116.5,14.0 124.6,5.1 132.7,9.1 140.8,5.4 148.9,4.0 157.0,4.9 157.0,35.0" fill="url(#sg-us_core-8)" />
+              <polyline points="3.0,17.0 11.1,11.9 19.2,13.5 27.3,10.8 35.4,18.8 43.5,23.8 51.6,21.3 59.7,19.4 67.8,29.0 75.9,25.6 84.1,29.4 92.2,32.0 100.3,26.4 108.4,13.8 116.5,14.0 124.6,5.1 132.7,9.1 140.8,5.4 148.9,4.0 157.0,4.9" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="4.9" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+      <div class="group-header">
+        <span class="group-label">🏦 美債殖利率與波動率定價錨</span>
+        <span class="session-pill">債市與恐慌</span>
+      </div>
+      <div class="ticker-grid">
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 核心利率</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>美債 10 年期</span>
+            
+          </div>
+          <div class="ticker-price">5.04%</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.8 bps</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+11.3 bps</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="美債 10 年期近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-rates_vol-1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,22.1 11.1,6.6 19.2,4.0 27.3,4.0 35.4,10.4 43.5,12.5 51.6,12.5 59.7,20.4 67.8,21.4 75.9,26.8 84.1,29.6 92.2,32.0 100.3,25.4 108.4,16.4 116.5,15.5 124.6,11.8 132.7,11.7 140.8,9.7 148.9,9.7 157.0,8.7 157.0,35.0" fill="url(#sg-rates_vol-1)" />
+              <polyline points="3.0,22.1 11.1,6.6 19.2,4.0 27.3,4.0 35.4,10.4 43.5,12.5 51.6,12.5 59.7,20.4 67.8,21.4 75.9,26.8 84.1,29.6 92.2,32.0 100.3,25.4 108.4,16.4 116.5,15.5 124.6,11.8 132.7,11.7 140.8,9.7 148.9,9.7 157.0,8.7" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="8.7" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 中期利率</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>美債 5 年期</span>
+            
+          </div>
+          <div class="ticker-price">4.87%</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.8 bps</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+11.4 bps</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="美債 5 年期近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-rates_vol-2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,22.7 11.1,8.0 19.2,4.4 27.3,4.0 35.4,11.2 43.5,13.6 51.6,12.4 59.7,20.2 67.8,20.6 75.9,25.2 84.1,28.4 92.2,32.0 100.3,26.2 108.4,17.2 116.5,15.8 124.6,11.7 132.7,11.8 140.8,10.0 148.9,10.8 157.0,9.9 157.0,35.0" fill="url(#sg-rates_vol-2)" />
+              <polyline points="3.0,22.7 11.1,8.0 19.2,4.4 27.3,4.0 35.4,11.2 43.5,13.6 51.6,12.4 59.7,20.2 67.8,20.6 75.9,25.2 84.1,28.4 92.2,32.0 100.3,26.2 108.4,17.2 116.5,15.8 124.6,11.7 132.7,11.8 140.8,10.0 148.9,10.8 157.0,9.9" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="9.9" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 長天期</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>美債 30 年期</span>
+            
+          </div>
+          <div class="ticker-price">5.44%</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.6 bps</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+13.7 bps</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="美債 30 年期近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-rates_vol-3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,23.6 11.1,7.3 19.2,5.9 27.3,6.9 35.4,12.6 43.5,14.3 51.6,14.1 59.7,22.0 67.8,23.3 75.9,28.4 84.1,32.0 92.2,31.9 100.3,24.0 108.4,14.6 116.5,13.4 124.6,9.6 132.7,8.0 140.8,5.7 148.9,4.9 157.0,4.0 157.0,35.0" fill="url(#sg-rates_vol-3)" />
+              <polyline points="3.0,23.6 11.1,7.3 19.2,5.9 27.3,6.9 35.4,12.6 43.5,14.3 51.6,14.1 59.7,22.0 67.8,23.3 75.9,28.4 84.1,32.0 92.2,31.9 100.3,24.0 108.4,14.6 116.5,13.4 124.6,9.6 132.7,8.0 140.8,5.7 148.9,4.9 157.0,4.0" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="4.0" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇺🇸 短天期</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>美債 3 個月</span>
+            
+          </div>
+          <div class="ticker-price">4.31%</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -2.0 bps</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+16.3 bps</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="美債 3 個月近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-rates_vol-4" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,32.0 11.1,23.1 19.2,21.9 27.3,22.2 35.4,21.4 43.5,19.3 51.6,17.1 59.7,17.7 67.8,18.1 75.9,17.4 84.1,14.7 92.2,13.4 100.3,12.9 108.4,12.2 116.5,10.7 124.6,8.8 132.7,4.7 140.8,4.0 148.9,4.7 157.0,7.7 157.0,35.0" fill="url(#sg-rates_vol-4)" />
+              <polyline points="3.0,32.0 11.1,23.1 19.2,21.9 27.3,22.2 35.4,21.4 43.5,19.3 51.6,17.1 59.7,17.7 67.8,18.1 75.9,17.4 84.1,14.7 92.2,13.4 100.3,12.9 108.4,12.2 116.5,10.7 124.6,8.8 132.7,4.7 140.8,4.0 148.9,4.7 157.0,7.7" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="7.7" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>⚡ 市場波動</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>VIX 恐慌指數</span>
+            
+            <span class="date-chip">低波動平穩</span>
+            
+          </div>
+          <div class="ticker-price">15.43</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.61 (+4.12%)</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-29.7%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="VIX 恐慌指數近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-rates_vol-5" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,14.5 11.1,21.1 19.2,23.3 27.3,23.1 35.4,15.2 43.5,11.3 51.6,14.8 59.7,17.5 67.8,4.0 75.9,11.3 84.1,8.0 92.2,6.0 100.3,10.0 108.4,18.4 116.5,25.7 124.6,26.7 132.7,25.8 140.8,29.9 148.9,32.0 157.0,30.5 157.0,35.0" fill="url(#sg-rates_vol-5)" />
+              <polyline points="3.0,14.5 11.1,21.1 19.2,23.3 27.3,23.1 35.4,15.2 43.5,11.3 51.6,14.8 59.7,17.5 67.8,4.0 75.9,11.3 84.1,8.0 92.2,6.0 100.3,10.0 108.4,18.4 116.5,25.7 124.6,26.7 132.7,25.8 140.8,29.9 148.9,32.0 157.0,30.5" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="30.5" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+      <div class="group-header">
+        <span class="group-label">🇪🇺 隔夜歐洲主要指數</span>
+        <span class="session-pill">隔夜歐盤</span>
+      </div>
+      <div class="ticker-grid">
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇩🇪 德國</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>德國 DAX</span>
+            
+          </div>
+          <div class="ticker-price">26,454.58</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.57%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近19日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+4.3%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="德國 DAX近19日趨勢線">
+              <defs>
+                <linearGradient id="sg-eu_indices-1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,22.6 11.6,19.4 20.1,15.2 28.7,15.0 37.2,13.2 45.8,15.2 54.3,15.9 62.9,12.2 71.4,18.6 80.0,23.6 88.6,22.8 97.1,26.5 105.7,32.0 114.2,26.0 122.8,21.0 131.3,15.5 139.9,12.8 148.4,6.6 157.0,4.0 157.0,35.0" fill="url(#sg-eu_indices-1)" />
+              <polyline points="3.0,22.6 11.6,19.4 20.1,15.2 28.7,15.0 37.2,13.2 45.8,15.2 54.3,15.9 62.9,12.2 71.4,18.6 80.0,23.6 88.6,22.8 97.1,26.5 105.7,32.0 114.2,26.0 122.8,21.0 131.3,15.5 139.9,12.8 148.4,6.6 157.0,4.0" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="4.0" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇬🇧 英國</span>
+            
+            <span class="date-chip date-stale">
+              12/24 休市沿用
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>英國富時 100</span>
+            
+          </div>
+          <div class="ticker-price">10,938.00</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.28%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+2.2%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="英國富時 100近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-eu_indices-2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,20.2 11.1,20.5 19.2,15.2 27.3,7.1 35.4,7.0 43.5,4.1 51.6,4.1 59.7,5.5 67.8,4.0 75.9,9.9 84.1,14.9 92.2,16.8 100.3,25.7 108.4,32.0 116.5,26.2 124.6,21.1 132.7,17.1 140.8,14.2 148.9,8.1 157.0,6.3 157.0,35.0" fill="url(#sg-eu_indices-2)" />
+              <polyline points="3.0,20.2 11.1,20.5 19.2,15.2 27.3,7.1 35.4,7.0 43.5,4.1 51.6,4.1 59.7,5.5 67.8,4.0 75.9,9.9 84.1,14.9 92.2,16.8 100.3,25.7 108.4,32.0 116.5,26.2 124.6,21.1 132.7,17.1 140.8,14.2 148.9,8.1 157.0,6.3" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="6.3" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇫🇷 法國</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>法國 CAC 40</span>
+            
+          </div>
+          <div class="ticker-price">8,401.16</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.23%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+3.1%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="法國 CAC 40近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-eu_indices-3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,22.1 11.1,17.2 19.2,7.0 27.3,6.6 35.4,7.9 43.5,7.9 51.6,10.5 59.7,5.8 67.8,14.1 75.9,16.3 84.1,17.3 92.2,24.0 100.3,32.0 108.4,27.6 116.5,21.8 124.6,17.0 132.7,13.7 140.8,7.3 148.9,5.4 157.0,4.0 157.0,35.0" fill="url(#sg-eu_indices-3)" />
+              <polyline points="3.0,22.1 11.1,17.2 19.2,7.0 27.3,6.6 35.4,7.9 43.5,7.9 51.6,10.5 59.7,5.8 67.8,14.1 75.9,16.3 84.1,17.3 92.2,24.0 100.3,32.0 108.4,27.6 116.5,21.8 124.6,17.0 132.7,13.7 140.8,7.3 148.9,5.4 157.0,4.0" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="4.0" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇪🇺 歐元區</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>歐洲斯托克 50</span>
+            
+          </div>
+          <div class="ticker-price">6,290.64</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.79%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近19日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+3.3%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="歐洲斯托克 50近19日趨勢線">
+              <defs>
+                <linearGradient id="sg-eu_indices-4" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,20.3 11.6,16.6 20.1,10.6 28.7,9.7 37.2,11.3 45.8,12.4 54.3,13.6 62.9,10.6 71.4,17.9 80.0,21.6 88.6,21.6 97.1,27.1 105.7,32.0 114.2,23.6 122.8,17.9 131.3,14.7 139.9,13.6 148.4,8.0 157.0,4.0 157.0,35.0" fill="url(#sg-eu_indices-4)" />
+              <polyline points="3.0,20.3 11.6,16.6 20.1,10.6 28.7,9.7 37.2,11.3 45.8,12.4 54.3,13.6 62.9,10.6 71.4,17.9 80.0,21.6 88.6,21.6 97.1,27.1 105.7,32.0 114.2,23.6 122.8,17.9 131.3,14.7 139.9,13.6 148.4,8.0 157.0,4.0" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="4.0" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+      <div class="group-header">
+        <span class="group-label">🌏 前日亞太主要指數（註：昨日收盤）</span>
+        <span class="session-pill">前日亞盤</span>
+      </div>
+      <div class="ticker-grid">
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇹🇼 台灣</span>
+            
+            <span class="date-chip ">
+              12/29 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>台灣加權</span>
+            
+          </div>
+          <div class="ticker-price">38,687.83</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +2.16%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-6.9%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="台灣加權近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-asia_indices-1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,6.4 11.1,7.7 19.2,4.0 27.3,9.1 35.4,18.9 43.5,18.5 51.6,20.1 59.7,18.9 67.8,28.6 75.9,27.6 84.1,32.0 92.2,28.4 100.3,21.8 108.4,21.0 116.5,15.9 124.6,19.9 132.7,26.5 140.8,22.9 148.9,23.7 157.0,19.8 157.0,35.0" fill="url(#sg-asia_indices-1)" />
+              <polyline points="3.0,6.4 11.1,7.7 19.2,4.0 27.3,9.1 35.4,18.9 43.5,18.5 51.6,20.1 59.7,18.9 67.8,28.6 75.9,27.6 84.1,32.0 92.2,28.4 100.3,21.8 108.4,21.0 116.5,15.9 124.6,19.9 132.7,26.5 140.8,22.9 148.9,23.7 157.0,19.8" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="19.8" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇯🇵 日本</span>
+            
+            <span class="date-chip ">
+              12/29 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>日經 225</span>
+            
+          </div>
+          <div class="ticker-price">60,563.83</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +1.03%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-0.1%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="日經 225近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-asia_indices-2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,10.8 11.1,4.0 19.2,15.5 27.3,17.8 35.4,15.1 43.5,19.6 51.6,16.4 59.7,32.0 67.8,24.3 75.9,27.6 84.1,28.8 92.2,16.8 100.3,11.8 108.4,5.2 116.5,8.1 124.6,13.8 132.7,10.9 140.8,13.4 148.9,15.5 157.0,11.2 157.0,35.0" fill="url(#sg-asia_indices-2)" />
+              <polyline points="3.0,10.8 11.1,4.0 19.2,15.5 27.3,17.8 35.4,15.1 43.5,19.6 51.6,16.4 59.7,32.0 67.8,24.3 75.9,27.6 84.1,28.8 92.2,16.8 100.3,11.8 108.4,5.2 116.5,8.1 124.6,13.8 132.7,10.9 140.8,13.4 148.9,15.5 157.0,11.2" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="11.2" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇨🇳 中國</span>
+            
+            <span class="date-chip ">
+              12/29 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>上證指數</span>
+            
+          </div>
+          <div class="ticker-price">3,554.90</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.03%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-3.1%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="上證指數近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-asia_indices-3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,4.0 11.1,4.9 19.2,16.0 27.3,20.5 35.4,10.9 43.5,12.0 51.6,7.7 59.7,13.5 67.8,12.6 75.9,13.9 84.1,15.2 92.2,16.7 100.3,15.8 108.4,14.7 116.5,19.9 124.6,25.9 132.7,24.6 140.8,31.0 148.9,32.0 157.0,31.7 157.0,35.0" fill="url(#sg-asia_indices-3)" />
+              <polyline points="3.0,4.0 11.1,4.9 19.2,16.0 27.3,20.5 35.4,10.9 43.5,12.0 51.6,7.7 59.7,13.5 67.8,12.6 75.9,13.9 84.1,15.2 92.2,16.7 100.3,15.8 108.4,14.7 116.5,19.9 124.6,25.9 132.7,24.6 140.8,31.0 148.9,32.0 157.0,31.7" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="31.7" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇭🇰 香港</span>
+            
+            <span class="date-chip ">
+              12/29 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>香港恒生</span>
+            
+          </div>
+          <div class="ticker-price">22,606.82</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +1.00%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-0.9%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="香港恒生近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-asia_indices-4" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,4.0 11.1,8.1 19.2,12.0 27.3,19.9 35.4,17.5 43.5,11.5 51.6,14.8 59.7,15.4 67.8,21.3 75.9,18.1 84.1,24.3 92.2,29.5 100.3,32.0 108.4,28.0 116.5,21.7 124.6,21.2 132.7,10.3 140.8,7.1 148.9,16.6 157.0,9.9 157.0,35.0" fill="url(#sg-asia_indices-4)" />
+              <polyline points="3.0,4.0 11.1,8.1 19.2,12.0 27.3,19.9 35.4,17.5 43.5,11.5 51.6,14.8 59.7,15.4 67.8,21.3 75.9,18.1 84.1,24.3 92.2,29.5 100.3,32.0 108.4,28.0 116.5,21.7 124.6,21.2 132.7,10.3 140.8,7.1 148.9,16.6 157.0,9.9" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="9.9" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇰🇷 南韓</span>
+            
+            <span class="date-chip ">
+              12/29 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>韓國 KOSPI</span>
+            
+          </div>
+          <div class="ticker-price">5,220.89</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +1.59%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-1.2%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="韓國 KOSPI近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-asia_indices-5" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,16.9 11.1,13.3 19.2,4.0 27.3,19.2 35.4,20.2 43.5,14.5 51.6,18.2 59.7,13.2 67.8,29.0 75.9,25.3 84.1,32.0 92.2,30.4 100.3,24.1 108.4,24.3 116.5,16.6 124.6,23.0 132.7,20.2 140.8,19.0 148.9,24.9 157.0,20.4 157.0,35.0" fill="url(#sg-asia_indices-5)" />
+              <polyline points="3.0,16.9 11.1,13.3 19.2,4.0 27.3,19.2 35.4,20.2 43.5,14.5 51.6,18.2 59.7,13.2 67.8,29.0 75.9,25.3 84.1,32.0 92.2,30.4 100.3,24.1 108.4,24.3 116.5,16.6 124.6,23.0 132.7,20.2 140.8,19.0 148.9,24.9 157.0,20.4" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="20.4" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇮🇳 印度</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>印度 Sensex</span>
+            
+          </div>
+          <div class="ticker-price">82,519.08</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.41%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-2.9%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="印度 Sensex近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-asia_indices-6" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,4.0 11.1,9.3 19.2,17.7 27.3,20.3 35.4,16.1 43.5,9.3 51.6,10.1 59.7,9.0 67.8,15.6 75.9,8.1 84.1,8.1 92.2,9.5 100.3,18.6 108.4,18.1 116.5,17.5 124.6,21.2 132.7,25.6 140.8,24.3 148.9,32.0 157.0,28.7 157.0,35.0" fill="url(#sg-asia_indices-6)" />
+              <polyline points="3.0,4.0 11.1,9.3 19.2,17.7 27.3,20.3 35.4,16.1 43.5,9.3 51.6,10.1 59.7,9.0 67.8,15.6 75.9,8.1 84.1,8.1 92.2,9.5 100.3,18.6 108.4,18.1 116.5,17.5 124.6,21.2 132.7,25.6 140.8,24.3 148.9,32.0 157.0,28.7" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="28.7" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+      <div class="group-header">
+        <span class="group-label">💱 外匯・大宗商品・加密貨幣</span>
+        <span class="session-pill">跨資產</span>
+      </div>
+      <div class="ticker-grid">
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>💵 外匯</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>美元指數 DXY</span>
+            
+          </div>
+          <div class="ticker-price">106.39</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.31%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+1.9%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="美元指數 DXY近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-fx_commodities-1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,32.0 11.1,27.9 19.2,26.3 27.3,23.8 35.4,25.6 43.5,28.9 51.6,27.6 59.7,28.7 67.8,15.9 75.9,17.9 84.1,12.8 92.2,15.3 100.3,4.0 108.4,11.2 116.5,8.1 124.6,9.8 132.7,10.4 140.8,7.1 148.9,11.0 157.0,6.9 157.0,35.0" fill="url(#sg-fx_commodities-1)" />
+              <polyline points="3.0,32.0 11.1,27.9 19.2,26.3 27.3,23.8 35.4,25.6 43.5,28.9 51.6,27.6 59.7,28.7 67.8,15.9 75.9,17.9 84.1,12.8 92.2,15.3 100.3,4.0 108.4,11.2 116.5,8.1 124.6,9.8 132.7,10.4 140.8,7.1 148.9,11.0 157.0,6.9" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="6.9" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇹🇼 外匯</span>
+            
+            <span class="date-chip ">
+              12/29 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>美元/台幣</span>
+            
+          </div>
+          <div class="ticker-price">33.04</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.17%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+0.5%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="美元/台幣近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-fx_commodities-2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,32.0 11.1,28.6 19.2,21.1 27.3,26.5 35.4,11.8 43.5,20.9 51.6,21.4 59.7,16.7 67.8,12.2 75.9,11.2 84.1,10.0 92.2,4.0 100.3,8.5 108.4,4.6 116.5,4.0 124.6,14.7 132.7,7.2 140.8,10.1 148.9,18.4 157.0,11.5 157.0,35.0" fill="url(#sg-fx_commodities-2)" />
+              <polyline points="3.0,32.0 11.1,28.6 19.2,21.1 27.3,26.5 35.4,11.8 43.5,20.9 51.6,21.4 59.7,16.7 67.8,12.2 75.9,11.2 84.1,10.0 92.2,4.0 100.3,8.5 108.4,4.6 116.5,4.0 124.6,14.7 132.7,7.2 140.8,10.1 148.9,18.4 157.0,11.5" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="11.5" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇯🇵 外匯</span>
+            
+            <span class="date-chip ">
+              12/29 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>美元/日圓</span>
+            
+          </div>
+          <div class="ticker-price">162.69</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.48%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+1.9%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="美元/日圓近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-fx_commodities-3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,32.0 11.1,22.0 19.2,23.2 27.3,19.9 35.4,21.7 43.5,25.4 51.6,21.8 59.7,18.5 67.8,14.3 75.9,15.6 84.1,12.4 92.2,12.1 100.3,8.9 108.4,14.8 116.5,13.1 124.6,13.1 132.7,13.8 140.8,12.0 148.9,11.1 157.0,4.0 157.0,35.0" fill="url(#sg-fx_commodities-3)" />
+              <polyline points="3.0,32.0 11.1,22.0 19.2,23.2 27.3,19.9 35.4,21.7 43.5,25.4 51.6,21.8 59.7,18.5 67.8,14.3 75.9,15.6 84.1,12.4 92.2,12.1 100.3,8.9 108.4,14.8 116.5,13.1 124.6,13.1 132.7,13.8 140.8,12.0 148.9,11.1 157.0,4.0" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="4.0" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🇪🇺 外匯</span>
+            
+            <span class="date-chip ">
+              12/29 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>歐元/美元</span>
+            
+          </div>
+          <div class="ticker-price">1.0671</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.25%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-1.9%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="歐元/美元近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-fx_commodities-4" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,5.2 11.1,8.3 19.2,10.1 27.3,14.0 35.4,12.9 43.5,6.6 51.6,7.3 59.7,4.0 67.8,20.5 75.9,17.6 84.1,22.9 92.2,20.8 100.3,31.9 108.4,24.5 116.5,30.8 124.6,27.5 132.7,28.0 140.8,31.6 148.9,28.6 157.0,32.0 157.0,35.0" fill="url(#sg-fx_commodities-4)" />
+              <polyline points="3.0,5.2 11.1,8.3 19.2,10.1 27.3,14.0 35.4,12.9 43.5,6.6 51.6,7.3 59.7,4.0 67.8,20.5 75.9,17.6 84.1,22.9 92.2,20.8 100.3,31.9 108.4,24.5 116.5,30.8 124.6,27.5 132.7,28.0 140.8,31.6 148.9,28.6 157.0,32.0" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="32.0" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🥇 避險商品</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>黃金期貨</span>
+            
+          </div>
+          <div class="ticker-price">3,622.50</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.66%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-1.2%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="黃金期貨近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-fx_commodities-5" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,23.6 11.1,29.1 19.2,21.6 27.3,8.4 35.4,6.7 43.5,6.4 51.6,4.7 59.7,4.0 67.8,12.1 75.9,12.4 84.1,20.2 92.2,13.2 100.3,27.5 108.4,13.7 116.5,21.8 124.6,27.9 132.7,32.0 140.8,30.4 148.9,26.3 157.0,29.8 157.0,35.0" fill="url(#sg-fx_commodities-5)" />
+              <polyline points="3.0,23.6 11.1,29.1 19.2,21.6 27.3,8.4 35.4,6.7 43.5,6.4 51.6,4.7 59.7,4.0 67.8,12.1 75.9,12.4 84.1,20.2 92.2,13.2 100.3,27.5 108.4,13.7 116.5,21.8 124.6,27.9 132.7,32.0 140.8,30.4 148.9,26.3 157.0,29.8" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="29.8" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🛢️ 能源</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>WTI 原油</span>
+            
+          </div>
+          <div class="ticker-price">80.76</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.21%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-2.0%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="WTI 原油近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-fx_commodities-6" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,15.8 11.1,5.5 19.2,4.0 27.3,10.7 35.4,13.9 43.5,17.9 51.6,16.1 59.7,16.8 67.8,17.0 75.9,29.1 84.1,28.3 92.2,32.0 100.3,26.2 108.4,18.1 116.5,18.7 124.6,17.0 132.7,10.8 140.8,18.6 148.9,19.6 157.0,20.0 157.0,35.0" fill="url(#sg-fx_commodities-6)" />
+              <polyline points="3.0,15.8 11.1,5.5 19.2,4.0 27.3,10.7 35.4,13.9 43.5,17.9 51.6,16.1 59.7,16.8 67.8,17.0 75.9,29.1 84.1,28.3 92.2,32.0 100.3,26.2 108.4,18.1 116.5,18.7 124.6,17.0 132.7,10.8 140.8,18.6 148.9,19.6 157.0,20.0" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="20.0" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>🧱 景氣風向</span>
+            
+            <span class="date-chip ">
+              12/28 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>銅期貨（銅博士）</span>
+            
+          </div>
+          <div class="ticker-price">5.4855</div>
+          
+            
+            <span class="ticker-chg chg-up">▲ +0.56%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-up" style="font-weight: 700;">+0.4%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="銅期貨（銅博士）近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-fx_commodities-7" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--up)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--up)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,15.0 11.1,12.1 19.2,6.1 27.3,4.0 35.4,6.8 43.5,14.5 51.6,12.2 59.7,6.8 67.8,14.1 75.9,20.2 84.1,31.1 92.2,30.5 100.3,32.0 108.4,18.6 116.5,20.6 124.6,18.3 132.7,20.2 140.8,18.7 148.9,15.5 157.0,13.4 157.0,35.0" fill="url(#sg-fx_commodities-7)" />
+              <polyline points="3.0,15.0 11.1,12.1 19.2,6.1 27.3,4.0 35.4,6.8 43.5,14.5 51.6,12.2 59.7,6.8 67.8,14.1 75.9,20.2 84.1,31.1 92.2,30.5 100.3,32.0 108.4,18.6 116.5,20.6 124.6,18.3 132.7,20.2 140.8,18.7 148.9,15.5 157.0,13.4" fill="none" stroke="var(--up)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="13.4" r="2.8" fill="var(--up)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span>₿ 加密資產</span>
+            
+            <span class="date-chip ">
+              12/29 收
+            </span>
+            
+          </div>
+          <div class="ticker-name">
+            <span>比特幣</span>
+            
+          </div>
+          <div class="ticker-price">48,880.05</div>
+          
+            
+            <span class="ticker-chg chg-down">▼ -0.72%</span>
+            
+          
+          
+          
+          
+          
+          <div class="spark-wrap">
+            <div class="spark-meta">
+              <span>近20日趨勢</span>
+              <span class="spark-down" style="font-weight: 700;">-3.1%</span>
+            </div>
+            <svg class="spark-svg" viewBox="0 0 160 36" preserveAspectRatio="xMidYMid meet" aria-label="比特幣近20日趨勢線">
+              <defs>
+                <linearGradient id="sg-fx_commodities-8" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--down)" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="var(--down)" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <polygon points="3.0,35.0 3.0,4.0 11.1,19.4 19.2,19.2 27.3,16.3 35.4,16.3 43.5,24.6 51.6,30.9 59.7,32.0 67.8,28.6 75.9,24.5 84.1,18.7 92.2,21.5 100.3,27.7 108.4,14.6 116.5,18.9 124.6,9.4 132.7,6.5 140.8,8.9 148.9,9.2 157.0,10.7 157.0,35.0" fill="url(#sg-fx_commodities-8)" />
+              <polyline points="3.0,4.0 11.1,19.4 19.2,19.2 27.3,16.3 35.4,16.3 43.5,24.6 51.6,30.9 59.7,32.0 67.8,28.6 75.9,24.5 84.1,18.7 92.2,21.5 100.3,27.7 108.4,14.6 116.5,18.9 124.6,9.4 132.7,6.5 140.8,8.9 148.9,9.2 157.0,10.7" fill="none" stroke="var(--down)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="157.0" cy="10.7" r="2.8" fill="var(--down)" />
+            </svg>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+    </section>
+
+    <!-- Global Curated News -->
+    <section>
+      <div class="section-title">
+        <span>🌍 各主要經濟體重點新聞（高權威去重・含預期差與產業標籤）</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="tabs" id="regionTabs">
+          <button class="tab active" data-region="all" type="button">全部區域</button>
+          
+          <button class="tab" data-region="us" type="button">🇺🇸 美國</button>
+          
+          <button class="tab" data-region="cn" type="button">🇨🇳 中國與香港</button>
+          
+          <button class="tab" data-region="eu" type="button">🇪🇺 歐洲與英國</button>
+          
+          <button class="tab" data-region="jp" type="button">🇯🇵 日本</button>
+          
+          <button class="tab" data-region="tw" type="button">🇹🇼 台灣</button>
+          
+          <button class="tab" data-region="kr" type="button">🇰🇷 南韓</button>
+          
+          <button class="tab" data-region="in" type="button">🇮🇳 印度</button>
+          
+          <button class="tab" data-region="commodities" type="button">🌐 大宗商品與匯率</button>
+          
+        </div>
+        <input class="search-input" id="searchInput" type="search" placeholder="🔎 搜尋關鍵字（如 台積電、美債、半導體、優於預期）…" />
+      </div>
+
+      
+      <div class="card region-section" data-region-card="us">
+        <div class="region-header">
+          <div class="region-title">🇺🇸 美國</div>
+          
+          <span class="badge-sentiment chg-flat">中性</span>
+          
+        </div>
+        <p class="region-summary">三大指數在年終週小幅走跌，地緣政治與利率高企壓抑追價動能，但半導體族群逆勢有撐。</p>
+        <div class="news-grid">
+          
+          <article class="news-card" data-search="川普稱古巴對美構成直接威脅，美軍發動打擊後不排除進一步軍事行動 川普總統將古巴襲擊定調為完全成功，但表明軍事選項仍在檯面上。市場評估地緣政治升溫風險，對航空公司營運及短線避險情緒產生干擾。 CNBC 事件衝擊 航空航運 國防軍工 美國">
+            <div>
+              <div class="news-tags">
+                <span class="tag">事件衝擊</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#航空航運</span>
+                
+                <span class="tag-sector">#國防軍工</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html" target="_blank" rel="noopener noreferrer">川普稱古巴對美構成直接威脅，美軍發動打擊後不排除進一步軍事行動</a>
+              </h3>
+              <p class="news-desc">川普總統將古巴襲擊定調為完全成功，但表明軍事選項仍在檯面上。市場評估地緣政治升溫風險，對航空公司營運及短線避險情緒產生干擾。</p>
+            </div>
+            <div class="news-footer">
+              <span>CNBC · 12/29 10:47</span>
+              <a class="read-link" href="https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="美股期指走勢平淡，主要指數在2026年最後交易週開局收黑 受到假期縮短週與獲利了結影響，標普500期貨盤後持平，道瓊與那斯達克指數開局偏弱。投資人在缺乏重磅經濟數據下維持防守姿態。 CNBC 市場觀察 大型科技 指數型基金 美國">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                
+                <span class="tag-sector">#大型科技</span>
+                
+                <span class="tag-sector">#指數型基金</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html" target="_blank" rel="noopener noreferrer">美股期指走勢平淡，主要指數在2026年最後交易週開局收黑</a>
+              </h3>
+              <p class="news-desc">受到假期縮短週與獲利了結影響，標普500期貨盤後持平，道瓊與那斯達克指數開局偏弱。投資人在缺乏重磅經濟數據下維持防守姿態。</p>
+            </div>
+            <div class="news-footer">
+              <span>CNBC · 12/29 09:46</span>
+              <a class="read-link" href="https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="受FAA禁令與軍事打擊影響，美國航空暫停古巴航班至1月2日 美軍空襲後聯邦航空管理局發布禁令，美航暫停往返古巴航線。作為營運古巴航線最多的美籍航空，短線航班調度及收益面臨短暫衝擊。 CNBC 事件衝擊 航空業 觀光休閒 美國">
+            <div>
+              <div class="news-tags">
+                <span class="tag">事件衝擊</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#航空業</span>
+                
+                <span class="tag-sector">#觀光休閒</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html" target="_blank" rel="noopener noreferrer">受FAA禁令與軍事打擊影響，美國航空暫停古巴航班至1月2日</a>
+              </h3>
+              <p class="news-desc">美軍空襲後聯邦航空管理局發布禁令，美航暫停往返古巴航線。作為營運古巴航線最多的美籍航空，短線航班調度及收益面臨短暫衝擊。</p>
+            </div>
+            <div class="news-footer">
+              <span>CNBC · 12/29 09:13</span>
+              <a class="read-link" href="https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="利率高居不下，三檔高股息標的直接面臨利率風險定價 美債10年期殖利率突破5.04%之際，公用事業與資本密集型高股息標的再融資成本攀升。市場重新檢視股息殖利率相較無風險利率的吸引力。 Yahoo Finance 市場觀察 公用事業 高股息標的 美國">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#公用事業</span>
+                
+                <span class="tag-sector">#高股息標的</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQZXRCTjNJSjIwMVF2WjZTaGdzeThrbHQ3cDJTa0U1SFE0TUMwQ0VOZG1kOWhxd0t6WGNUUXlLWFRpZjBQVDZndUJGYkhleGx2dk9DN2pGbW03UHVoSHd3UmVnWUEwT3VQZlI1QVQ5ZHdpNTdzeXB2a1prX0JIVXd0bDBLMl9vczJLMGtkblhsbUxIYW1YZDJNNjNjYw?oc=5" target="_blank" rel="noopener noreferrer">利率高居不下，三檔高股息標的直接面臨利率風險定價</a>
+              </h3>
+              <p class="news-desc">美債10年期殖利率突破5.04%之際，公用事業與資本密集型高股息標的再融資成本攀升。市場重新檢視股息殖利率相較無風險利率的吸引力。</p>
+            </div>
+            <div class="news-footer">
+              <span>Yahoo Finance · 12/29 09:07</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQZXRCTjNJSjIwMVF2WjZTaGdzeThrbHQ3cDJTa0U1SFE0TUMwQ0VOZG1kOWhxd0t6WGNUUXlLWFRpZjBQVDZndUJGYkhleGx2dk9DN2pGbW03UHVoSHd3UmVnWUEwT3VQZlI1QVQ5ZHdpNTdzeXB2a1prX0JIVXd0bDBLMl9vczJLMGtkblhsbUxIYW1YZDJNNjNjYw?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+      
+      <div class="card region-section" data-region-card="cn">
+        <div class="region-header">
+          <div class="region-title">🇨🇳 中國與香港</div>
+          
+          <span class="badge-sentiment chg-flat">中性</span>
+          
+        </div>
+        <p class="region-summary">政經外部不確定性干擾延續，陸港股在年末長假前夕維持量縮整理與政策觀望。</p>
+        <div class="news-grid">
+          
+          <article class="news-card" data-search="川普怒批聯準會為最大敵人，放話風險甚於中俄 川普持續對聯準會的高利率政策強力開砲，抨擊其掣肘美國經濟增長。強硬言論加深市場對未來白宮介入貨幣政策獨立性的疑慮。 自由財經 政策動向 跨國金融 宏觀資產配置 中國與香港">
+            <div>
+              <div class="news-tags">
+                <span class="tag">政策動向</span>
+                
+                
+                <span class="tag-sector">#跨國金融</span>
+                
+                <span class="tag-sector">#宏觀資產配置</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ESjBySC1UTElheWNyUFdBcExDQjZYNVVVTXRLY09xZWRYRVpBMmk0N09tNWlHeFBXRFpicTVaRXJyOHJPTTVIZzNNNU5LemJJOFl4UkprZ1VDR183N21n0gFkQVVfeXFMTzhWbWVnekxjdnZFWlF6bC1NMlVIUjUzeXlTcUhnbU5KUzFsYUxLLVRTcENEcXN3bjBlakY3OHNTRFZ1em16c1JoYmJIcVFKczIyYXp5MnlvNXdUWE9fSFNYQnhsTQ?oc=5" target="_blank" rel="noopener noreferrer">川普怒批聯準會為最大敵人，放話風險甚於中俄</a>
+              </h3>
+              <p class="news-desc">川普持續對聯準會的高利率政策強力開砲，抨擊其掣肘美國經濟增長。強硬言論加深市場對未來白宮介入貨幣政策獨立性的疑慮。</p>
+            </div>
+            <div class="news-footer">
+              <span>自由財經 · 12/28 12:13</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ESjBySC1UTElheWNyUFdBcExDQjZYNVVVTXRLY09xZWRYRVpBMmk0N09tNWlHeFBXRFpicTVaRXJyOHJPTTVIZzNNNU5LemJJOFl4UkprZ1VDR183N21n0gFkQVVfeXFMTzhWbWVnekxjdnZFWlF6bC1NMlVIUjUzeXlTcUhnbU5KUzFsYUxLLVRTcENEcXN3bjBlakY3OHNTRFZ1em16c1JoYmJIcVFKczIyYXp5MnlvNXdUWE9fSFNYQnhsTQ?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="日經預警2027年亞洲金融風暴風險，美高利率與地緣衝突衝擊新興市場 日經示警在強勢美元與美國高利率定錨下，新興亞洲資金外流風險加劇。中東與拉美地緣戰局加深全球能源與貿易供應鏈脆弱度。 The Taiwan Times 市場觀察 新興市場資產 外匯銀行 中國與香港">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#新興市場資產</span>
+                
+                <span class="tag-sector">#外匯銀行</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOOEFpZERDMW9rV1lMQWwwaEpmdnhMQlRYODZtekdOcWZNbHVmRFExZ2J1NlplZWtCc19QblFTUU9odEQzdDZpQWtXdDN1YkRudWtiN0NFOHVPeW9uQUVwMnduOHN0X2RNcnBvN1VCdS1tTXBIazVZOFNFc0tRSUdBZ3N1Z292SkRvQm9OdXRkQ2V6eFE?oc=5" target="_blank" rel="noopener noreferrer">日經預警2027年亞洲金融風暴風險，美高利率與地緣衝突衝擊新興市場</a>
+              </h3>
+              <p class="news-desc">日經示警在強勢美元與美國高利率定錨下，新興亞洲資金外流風險加劇。中東與拉美地緣戰局加深全球能源與貿易供應鏈脆弱度。</p>
+            </div>
+            <div class="news-footer">
+              <span>The Taiwan Times · 12/28 17:14</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOOEFpZERDMW9rV1lMQWwwaEpmdnhMQlRYODZtekdOcWZNbHVmRFExZ2J1NlplZWtCc19QblFTUU9odEQzdDZpQWtXdDN1YkRudWtiN0NFOHVPeW9uQUVwMnduOHN0X2RNcnBvN1VCdS1tTXBIazVZOFNFc0tRSUdBZ3N1Z292SkRvQm9OdXRkQ2V6eFE?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+      
+      <div class="card region-section" data-region-card="eu">
+        <div class="region-header">
+          <div class="region-title">🇪🇺 歐洲與英國</div>
+          
+          <span class="badge-sentiment chg-flat">中性</span>
+          
+        </div>
+        <p class="region-summary">歐股延續平穩微升態勢，但晶片出口管制政策雜音與年末零售消費疲軟牽動投資人神經。</p>
+        <div class="news-grid">
+          
+          <article class="news-card" data-search="川普拒簽AI晶片嚴格出口法案，但放行使其自動生效 川普認為嚴苛的晶片限制法案將損害美中關係，表態不簽署但允許法案自動生效。市場審慎評估歐洲晶片設備及供應鏈所受衝擊。 BBC 政策動向 半導體設備 AI晶片 歐洲與英國">
+            <div>
+              <div class="news-tags">
+                <span class="tag">政策動向</span>
+                
+                
+                <span class="tag-sector">#半導體設備</span>
+                
+                <span class="tag-sector">#AI晶片</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">川普拒簽AI晶片嚴格出口法案，但放行使其自動生效</a>
+              </h3>
+              <p class="news-desc">川普認為嚴苛的晶片限制法案將損害美中關係，表態不簽署但允許法案自動生效。市場審慎評估歐洲晶片設備及供應鏈所受衝擊。</p>
+            </div>
+            <div class="news-footer">
+              <span>BBC · 12/28 16:29</span>
+              <a class="read-link" href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="新加坡起訴Megaspeed涉入輝達晶片走私案，國際半導體監管升溫 涉嫌違反禁令轉運高階晶片，Megaspeed遭新加坡當局起訴。全球高科技走私監管收緊，跨國供應鏈合規審查風險進一步提高。 BBC 事件衝擊 半導體通路 晶片算力 歐洲與英國">
+            <div>
+              <div class="news-tags">
+                <span class="tag">事件衝擊</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#半導體通路</span>
+                
+                <span class="tag-sector">#晶片算力</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">新加坡起訴Megaspeed涉入輝達晶片走私案，國際半導體監管升溫</a>
+              </h3>
+              <p class="news-desc">涉嫌違反禁令轉運高階晶片，Megaspeed遭新加坡當局起訴。全球高科技走私監管收緊，跨國供應鏈合規審查風險進一步提高。</p>
+            </div>
+            <div class="news-footer">
+              <span>BBC · 12/28 11:37</span>
+              <a class="read-link" href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="英國節禮日實體零售人流年減11%，消費力道顯露疲態 MRI數據顯示全英Boxing Day實體商場客流年減11%，高生活成本與電商分流持續抑制年末假期消費旺季動能。 BBC 低於預期 實體零售 非必需消費品 歐洲與英國">
+            <div>
+              <div class="news-tags">
+                <span class="tag">低於預期</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#實體零售</span>
+                
+                <span class="tag-sector">#非必需消費品</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">英國節禮日實體零售人流年減11%，消費力道顯露疲態</a>
+              </h3>
+              <p class="news-desc">MRI數據顯示全英Boxing Day實體商場客流年減11%，高生活成本與電商分流持續抑制年末假期消費旺季動能。</p>
+            </div>
+            <div class="news-footer">
+              <span>BBC · 12/27 02:08</span>
+              <a class="read-link" href="https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+      
+      <div class="card region-section" data-region-card="jp">
+        <div class="region-header">
+          <div class="region-title">🇯🇵 日本</div>
+          
+          <span class="badge-sentiment chg-flat">中性</span>
+          
+        </div>
+        <p class="region-summary">日圓匯率貶向163逼近干預防線，通膨回升推升日銀升息預期，日經高檔消化獲利籌碼。</p>
+        <div class="news-grid">
+          
+          <article class="news-card" data-search="美元走勢凌厲逼近163日圓，財務省進場干預匯市陰霾再起 受美日利差擴大及美軍動武推升美元帶動，美元兌日圓衝高至162.69。市場高度警戒日本財務省與日銀可能隨時出手拋售美元阻貶。 鉅亨網 政策動向 外匯銀行 日本出口製造業 日本">
+            <div>
+              <div class="news-tags">
+                <span class="tag">政策動向</span>
+                
+                
+                <span class="tag-sector">#外匯銀行</span>
+                
+                <span class="tag-sector">#日本出口製造業</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE51U3Ytb3dtc2FYYTRCbmhOZVB3Y0o1bHpNMk00UV8yVE8wV3dpUnN1aWdGbmFISE5tTHJZSE1ibEtxUEh1cVIzanBiX2xBa3c?oc=5" target="_blank" rel="noopener noreferrer">美元走勢凌厲逼近163日圓，財務省進場干預匯市陰霾再起</a>
+              </h3>
+              <p class="news-desc">受美日利差擴大及美軍動武推升美元帶動，美元兌日圓衝高至162.69。市場高度警戒日本財務省與日銀可能隨時出手拋售美元阻貶。</p>
+            </div>
+            <div class="news-footer">
+              <span>鉅亨網 · 12/29 06:54</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE51U3Ytb3dtc2FYYTRCbmhOZVB3Y0o1bHpNMk00UV8yVE8wV3dpUnN1aWdGbmFISE5tTHJZSE1ibEtxUEh1cVIzanBiX2xBa3c?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="日圓重貶加劇輸入型通膨風險，市場強化日圓弱勢預期 日圓跌跌不休推高進口能源與民生物資成本，強化民間通膨預期，企業與消費者對通膨持久性開始重新定價。 經濟日報 市場觀察 民生必需品 公用事業 日本">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#民生必需品</span>
+                
+                <span class="tag-sector">#公用事業</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBfZ09uM2l5eVU1LUxac3ZpSjJ3UFNMUURrVlVwSHM5cFpHamw4VnJISDU0Ty1FTUVFbmtfQi1PZWd6c1prRzJRS09GeG9IckNHSlhTc2plNHUtUdIBX0FVX3lxTE5DMTBXWWxORUJUX3dtamFTZ0dPSXdhaUhVLTRtTmJGMmM5XzFFRlpKUVFoS3lIRHh2Rnl5S21EQ2FaSnVicnhDeXUxTHJlckppM0pHSkRfNi1xTElsWWFj?oc=5" target="_blank" rel="noopener noreferrer">日圓重貶加劇輸入型通膨風險，市場強化日圓弱勢預期</a>
+              </h3>
+              <p class="news-desc">日圓跌跌不休推高進口能源與民生物資成本，強化民間通膨預期，企業與消費者對通膨持久性開始重新定價。</p>
+            </div>
+            <div class="news-footer">
+              <span>經濟日報 · 12/29 02:48</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBfZ09uM2l5eVU1LUxac3ZpSjJ3UFNMUURrVlVwSHM5cFpHamw4VnJISDU0Ty1FTUVFbmtfQi1PZWd6c1prRzJRS09GeG9IckNHSlhTc2plNHUtUdIBX0FVX3lxTE5DMTBXWWxORUJUX3dtamFTZ0dPSXdhaUhVLTRtTmJGMmM5XzFFRlpKUVFoS3lIRHh2Rnl5S21EQ2FaSnVicnhDeXUxTHJlckppM0pHSkRfNi1xTElsWWFj?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="日本央行12月會議摘要揭示：多名委員擔憂弱日圓推升物價，加速升息考量浮現 日銀最新會議摘要顯示決策官員對弱勢匯率傳導至通膨深感憂慮，暗示可能需比市場預期更早啟動升息以穩定物價預期。 經濟日報 政策動向 銀行保險 不動產 日本">
+            <div>
+              <div class="news-tags">
+                <span class="tag">政策動向</span>
+                
+                <span class="badge-sentiment chg-up">利多</span>
+                
+                
+                <span class="tag-sector">#銀行保險</span>
+                
+                <span class="tag-sector">#不動產</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBOS0ZEdUg4MEVITWw4N2FFS29UaEEyNTl5OTZwQWhBOHNXcjJkRUVJbUprT1BzalhlYlc2QUhxQVRFXzhVRG02RUxFbGIwb1hwSmF6S3BUZjlnZw?oc=5" target="_blank" rel="noopener noreferrer">日本央行12月會議摘要揭示：多名委員擔憂弱日圓推升物價，加速升息考量浮現</a>
+              </h3>
+              <p class="news-desc">日銀最新會議摘要顯示決策官員對弱勢匯率傳導至通膨深感憂慮，暗示可能需比市場預期更早啟動升息以穩定物價預期。</p>
+            </div>
+            <div class="news-footer">
+              <span>經濟日報 · 12/28 19:58</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBOS0ZEdUg4MEVITWw4N2FFS29UaEEyNTl5OTZwQWhBOHNXcjJkRUVJbUprT1BzalhlYlc2QUhxQVRFXzhVRG02RUxFbGIwb1hwSmF6S3BUZjlnZw?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="華爾街樂觀看待2027年日股前景，點名三大投資主軸 外資機構發布日股展望報告，指出治理改革深化、實質薪資轉正帶動內需及晶片設備回流，將支撐日股2027年中長線多頭動能。 Yahoo 財經 市場觀察 大型權值股 半導體材料 日本">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                <span class="badge-sentiment chg-up">利多</span>
+                
+                
+                <span class="tag-sector">#大型權值股</span>
+                
+                <span class="tag-sector">#半導體材料</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMisAJBVV95cUxNcDVGYkVfXzFudzA0ZExQVnZEY2J5NmVlSlB3a0RlV0dNa1BUYVl6ZWlISHB4cW9QcnBTQ1g5N3ZYUXFXTVE0ZWJ1U29WWFhWYWlSQVRMU2pRUVJLSHNRdWxfbWpYZ3NEOTVMRFpxeWxvdy14YURRTUwwbnJqejd3Q190bWRjRzVzMkFCUjJtMEZJUmUzNS0zdmhNSjREM25tbjcxZzV6bEF4X2t2cnBRYnNQeUV1NEdYQkZRcDg4RE81RHhyQ0hSVkRKS3I1RWkzQmR3cmJPd1BzZktyRjhkMnNfMklMUUY4aHpacFNhNzBsM3ZyX3R2aWpoWk8zSDIxeEVrQmthUDRmOFNBbmp3WG50Z0lQN2pPeUdQZi1Sck93SlQ4TEsxajJaQjVrazNH?oc=5" target="_blank" rel="noopener noreferrer">華爾街樂觀看待2027年日股前景，點名三大投資主軸</a>
+              </h3>
+              <p class="news-desc">外資機構發布日股展望報告，指出治理改革深化、實質薪資轉正帶動內需及晶片設備回流，將支撐日股2027年中長線多頭動能。</p>
+            </div>
+            <div class="news-footer">
+              <span>Yahoo 財經 · 12/28 17:10</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMisAJBVV95cUxNcDVGYkVfXzFudzA0ZExQVnZEY2J5NmVlSlB3a0RlV0dNa1BUYVl6ZWlISHB4cW9QcnBTQ1g5N3ZYUXFXTVE0ZWJ1U29WWFhWYWlSQVRMU2pRUVJLSHNRdWxfbWpYZ3NEOTVMRFpxeWxvdy14YURRTUwwbnJqejd3Q190bWRjRzVzMkFCUjJtMEZJUmUzNS0zdmhNSjREM25tbjcxZzV6bEF4X2t2cnBRYnNQeUV1NEdYQkZRcDg4RE81RHhyQ0hSVkRKS3I1RWkzQmR3cmJPd1BzZktyRjhkMnNfMklMUUY4aHpacFNhNzBsM3ZyX3R2aWpoWk8zSDIxeEVrQmthUDRmOFNBbmp3WG50Z0lQN2pPeUdQZi1Sck93SlQ4TEsxajJaQjVrazNH?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+      
+      <div class="card region-section" data-region-card="tw">
+        <div class="region-header">
+          <div class="region-title">🇹🇼 台灣</div>
+          
+          <span class="badge-sentiment chg-up">偏多</span>
+          
+        </div>
+        <p class="region-summary">外資續站買方，AI伺服器供應鏈展望強勁，加權指數高檔強勢整理。</p>
+        <div class="news-grid">
+          
+          <article class="news-card" data-search="外資續買超253億元連二買，技嘉董座看好明年業績維持高成長 外資熱錢持續回補台股253億元，技嘉董座葉培城定調AI伺服器出貨放量趨勢明確，業績將維持高速擴張，提振硬體供應鏈信心。 鉅亨網 優於預期 AI伺服器 主機板與顯示卡 台灣">
+            <div>
+              <div class="news-tags">
+                <span class="tag">優於預期</span>
+                
+                <span class="badge-sentiment chg-up">利多</span>
+                
+                
+                <span class="tag-sector">#AI伺服器</span>
+                
+                <span class="tag-sector">#主機板與顯示卡</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE5ZT05sZDhwWko2dDNxWTZET0hRWlNybDhCRjJ3YU9acHp4WUZscjNQazVzUFNueEZsMzBaVG5KMktVNDF1ZWRkWnN3bzBoVWc?oc=5" target="_blank" rel="noopener noreferrer">外資續買超253億元連二買，技嘉董座看好明年業績維持高成長</a>
+              </h3>
+              <p class="news-desc">外資熱錢持續回補台股253億元，技嘉董座葉培城定調AI伺服器出貨放量趨勢明確，業績將維持高速擴張，提振硬體供應鏈信心。</p>
+            </div>
+            <div class="news-footer">
+              <span>鉅亨網 · 12/29 06:24</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE5ZT05sZDhwWko2dDNxWTZET0hRWlNybDhCRjJ3YU9acHp4WUZscjNQazVzUFNueEZsMzBaVG5KMktVNDF1ZWRkWnN3bzBoVWc?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="台股年底布局聚焦AI核心供應鏈與台灣50強 法人指出年末作帳行情延續，市場資金高度聚焦於獲利能見度最高的AI晶片、先進封裝及市值前50大權值核心股。 經濟日報 市場觀察 市值型ETF 先進封裝 台灣">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                <span class="badge-sentiment chg-up">利多</span>
+                
+                
+                <span class="tag-sector">#市值型ETF</span>
+                
+                <span class="tag-sector">#先進封裝</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE00eVlsUnY4aEZYaHJjcURrbXVhTkNwUjZDS1RZeHI5NHhEaGNNWVJJYzNxQ3luODI0R3ZDWFlEdkVBbXZScUJIZWxSVnljNGZOTXRNSDN6LXZTQdIBX0FVX3lxTE5FZU1xU1JVSFdSa2FjQ0pFZHB3VkxhRk9RX0dHdjhySUNpbGpVUkNaM1FJbW00d016RG5DQ3BQLU1zQ2JrbUxxWElPZzN1MVBEQ2plX1lmTmRHa05JMTBN?oc=5" target="_blank" rel="noopener noreferrer">台股年底布局聚焦AI核心供應鏈與台灣50強</a>
+              </h3>
+              <p class="news-desc">法人指出年末作帳行情延續，市場資金高度聚焦於獲利能見度最高的AI晶片、先進封裝及市值前50大權值核心股。</p>
+            </div>
+            <div class="news-footer">
+              <span>經濟日報 · 12/27 16:00</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE00eVlsUnY4aEZYaHJjcURrbXVhTkNwUjZDS1RZeHI5NHhEaGNNWVJJYzNxQ3luODI0R3ZDWFlEdkVBbXZScUJIZWxSVnljNGZOTXRNSDN6LXZTQdIBX0FVX3lxTE5FZU1xU1JVSFdSa2FjQ0pFZHB3VkxhRk9RX0dHdjhySUNpbGpVUkNaM1FJbW00d016RG5DQ3BQLU1zQ2JrbUxxWElPZzN1MVBEQ2plX1lmTmRHa05JMTBN?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="摩根大通下修CoWoS需求預測，牽動半導體先進封裝短線估值 小摩微調短期CoWoS擴產與出貨節奏預估，引發市場對高估值設備與封測廠動態調整，但長線AI算力基建方向未變。 經濟日報 低於預期 先進封裝設備 晶圓代工 台灣">
+            <div>
+              <div class="news-tags">
+                <span class="tag">低於預期</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#先進封裝設備</span>
+                
+                <span class="tag-sector">#晶圓代工</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hbVBYeHRUTjFhaUxfN2ROVDhmMW5OR2NsY3czYmNOU1pRY0piUG1wbzFmTUVmZHR0N2dJRi1zb0ZFd1Nvc2NDT0xSNlhXS0Y4YUkzTUh4RENnd9IBX0FVX3lxTE1HOE9Jbk9oSnJsME1BeVdGdlBoSVNWdzRpbHFobjdrM2FfZF9sU3IyZHRFWDluRkx5NGRKVzNBWk9lNzI1MWVMMTJ1MlVYU2ZoaU1PTWJGTVBXVEdGRENB?oc=5" target="_blank" rel="noopener noreferrer">摩根大通下修CoWoS需求預測，牽動半導體先進封裝短線估值</a>
+              </h3>
+              <p class="news-desc">小摩微調短期CoWoS擴產與出貨節奏預估，引發市場對高估值設備與封測廠動態調整，但長線AI算力基建方向未變。</p>
+            </div>
+            <div class="news-footer">
+              <span>經濟日報 · 12/27 16:00</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hbVBYeHRUTjFhaUxfN2ROVDhmMW5OR2NsY3czYmNOU1pRY0piUG1wbzFmTUVmZHR0N2dJRi1zb0ZFd1Nvc2NDT0xSNlhXS0Y4YUkzTUh4RENnd9IBX0FVX3lxTE1HOE9Jbk9oSnJsME1BeVdGdlBoSVNWdzRpbHFobjdrM2FfZF9sU3IyZHRFWDluRkx5NGRKVzNBWk9lNzI1MWVMMTJ1MlVYU2ZoaU1PTWJGTVBXVEdGRENB?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+      
+      <div class="card region-section" data-region-card="kr">
+        <div class="region-header">
+          <div class="region-title">🇰🇷 南韓</div>
+          
+          <span class="badge-sentiment chg-up">偏多</span>
+          
+        </div>
+        <p class="region-summary">韓股展現逢低買盤韌性，三星與SK海力士領漲抵禦外部地緣政治衝擊。</p>
+        <div class="news-grid">
+          
+          <article class="news-card" data-search="不懼美軍空襲古巴地緣震盪，KOSPI漲逾1%由三星與SK海力士領跑 儘管拉美地緣衝突干擾，韓國雙雄三星與SK海力士獲買盤進駐，帶動KOSPI突破5,200點大關，逢低承接買氣旺盛。 머니투데이 優於預期 記憶體半導體 電子組裝 南韓">
+            <div>
+              <div class="news-tags">
+                <span class="tag">優於預期</span>
+                
+                <span class="badge-sentiment chg-up">利多</span>
+                
+                
+                <span class="tag-sector">#記憶體半導體</span>
+                
+                <span class="tag-sector">#電子組裝</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9ySThkVTdjQ1JXTEp1RkZnVkQtT3RidVJRcDNiVEQ4VHA1bmpIU2VTZ2V4WGZQaW9Hbk1ldXE5VEoxZ2ZYRmxqa2V5X2tOVmdMN3JEVl9PZmluQjZ2QmdnSXVNTzlQZTZQSEgzNQ?oc=5" target="_blank" rel="noopener noreferrer">不懼美軍空襲古巴地緣震盪，KOSPI漲逾1%由三星與SK海力士領跑</a>
+              </h3>
+              <p class="news-desc">儘管拉美地緣衝突干擾，韓國雙雄三星與SK海力士獲買盤進駐，帶動KOSPI突破5,200點大關，逢低承接買氣旺盛。</p>
+            </div>
+            <div class="news-footer">
+              <span>머니투데이 · 12/29 08:30</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9ySThkVTdjQ1JXTEp1RkZnVkQtT3RidVJRcDNiVEQ4VHA1bmpIU2VTZ2V4WGZQaW9Hbk1ldXE5VEoxZ2ZYRmxqa2V5X2tOVmdMN3JEVl9PZmluQjZ2QmdnSXVNTzlQZTZQSEgzNQ?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="逢低買盤積極進場，首爾股市週二盤中震盪走高 韓國股市早盤在機構與散戶低接支撐下持續走高，反映市場普遍預期年末出口數據改善與記憶體循環週期具備支撐。 The Korea Times 市場觀察 大盤權值 汽車製造 南韓">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                <span class="badge-sentiment chg-up">利多</span>
+                
+                
+                <span class="tag-sector">#大盤權值</span>
+                
+                <span class="tag-sector">#汽車製造</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNUE9SekpvdEluLVFUSElYRXZILXU3UlJ3Q1Nyb01WSTBtNy1CQkJCS25ubW9LQ0cxSDlfZGo5QmpCc0JSM0hNUEFfXzB1R2FQS1hoRy1MY1ZLY2NLRXkyUjV6bTZqbDlFbVdkNFk3djFPNV9oX01ESzdCbEhXRDY3VmFLMzU4QTItOEpmUVBJcHo5VDVWYWNRaWg2VXZCUXYta21R0gGoAUFVX3lxTFBuekN1bkZYSllKVFFVUE5vWTk0NGFNZnBWQ19IVVo2dzdpQzJfcWZUM3pLOWlpLWtPOE96VzhZZXhlc181S04zQlZZR29aN25US2hnbXJDTHNMVHk5Vi1YNE9vVFFGcE13SEZtU1ZlWWF2SkEtMTZKWUNDMlN1ckFvdXUxLUU2ZFkxTk5aVnNGdDF3Tk5QcHB5c2xFTWplMHRRUVVUZFFjbg?oc=5" target="_blank" rel="noopener noreferrer">逢低買盤積極進場，首爾股市週二盤中震盪走高</a>
+              </h3>
+              <p class="news-desc">韓國股市早盤在機構與散戶低接支撐下持續走高，反映市場普遍預期年末出口數據改善與記憶體循環週期具備支撐。</p>
+            </div>
+            <div class="news-footer">
+              <span>The Korea Times · 12/29 08:25</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNUE9SekpvdEluLVFUSElYRXZILXU3UlJ3Q1Nyb01WSTBtNy1CQkJCS25ubW9LQ0cxSDlfZGo5QmpCc0JSM0hNUEFfXzB1R2FQS1hoRy1MY1ZLY2NLRXkyUjV6bTZqbDlFbVdkNFk3djFPNV9oX01ESzdCbEhXRDY3VmFLMzU4QTItOEpmUVBJcHo5VDVWYWNRaWg2VXZCUXYta21R0gGoAUFVX3lxTFBuekN1bkZYSllKVFFVUE5vWTk0NGFNZnBWQ19IVVo2dzdpQzJfcWZUM3pLOWlpLWtPOE96VzhZZXhlc181S04zQlZZR29aN25US2hnbXJDTHNMVHk5Vi1YNE9vVFFGcE13SEZtU1ZlWWF2SkEtMTZKWUNDMlN1ckFvdXUxLUU2ZFkxTk5aVnNGdDF3Tk5QcHB5c2xFTWplMHRRUVVUZFFjbg?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="三星與SK海力士主導2026年KOSPI七成漲跌幅，半導體集中度創高 數據顯示兩大半導體龍頭佔據韓股全年波動的70%，權重過度集中使指數走勢與全球HBM及記憶體定價高度連動。 Seoul Economic Daily 市場觀察 HBM高頻寬記憶體 半導體封裝 南韓">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                
+                <span class="tag-sector">#HBM高頻寬記憶體</span>
+                
+                <span class="tag-sector">#半導體封裝</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxONmhPWVc4YTdHUHlVendYLU9ZY0JhcXZEMDgyeVVhYU9ZSFRIbmdjSFFFcENXQ1VaOXpvQlVwSUNSQ2g2eGlfWWJQYTVYbVlFVUlQcTZSRWNscHBYZFhZeWhlaHhOeWhNTlM5azJMMXREaTM4Q1JTcktzZUVIQzBCeGNNTmxjRGYwSDRQMzBQOVF3R0FITFhTSXNyaERnWlg4?oc=5" target="_blank" rel="noopener noreferrer">三星與SK海力士主導2026年KOSPI七成漲跌幅，半導體集中度創高</a>
+              </h3>
+              <p class="news-desc">數據顯示兩大半導體龍頭佔據韓股全年波動的70%，權重過度集中使指數走勢與全球HBM及記憶體定價高度連動。</p>
+            </div>
+            <div class="news-footer">
+              <span>Seoul Economic Daily · 12/29 07:52</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxONmhPWVc4YTdHUHlVendYLU9ZY0JhcXZEMDgyeVVhYU9ZSFRIbmdjSFFFcENXQ1VaOXpvQlVwSUNSQ2g2eGlfWWJQYTVYbVlFVUlQcTZSRWNscHBYZFhZeWhlaHhOeWhNTlM5azJMMXREaTM4Q1JTcktzZUVIQzBCeGNNTmxjRGYwSDRQMzBQOVF3R0FITFhTSXNyaERnWlg4?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+      
+      <div class="card region-section" data-region-card="in">
+        <div class="region-header">
+          <div class="region-title">🇮🇳 印度</div>
+          
+          <span class="badge-sentiment chg-flat">中性</span>
+          
+        </div>
+        <p class="region-summary">央行緊縮融資成本壓抑借貸，盧比對美元微幅貶值，公債受原油與流動性偏緊牽制。</p>
+        <div class="news-grid">
+          
+          <article class="news-card" data-search="印度央行提高借貸成本，房貸與車貸負擔進一步加重 印度央行監管措施讓零售貸款融資條件收緊，房貸及車貸利率上調，可能對明年第一季民間終端消費支出帶來冷卻效應。 The Economic Times 政策動向 銀行金融 汽車製造 印度">
+            <div>
+              <div class="news-tags">
+                <span class="tag">政策動向</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#銀行金融</span>
+                
+                <span class="tag-sector">#汽車製造</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNdTNyMmxBZllsUFhCUWZGNmhXSTUwc3RtWVVjenNuMER4WmNSXzVHRkVxUWRhVFVCVllsRUZTZ2pnTEl3MlBQdDJuOU5MdV9PaWVVS0NXV1VjZVdsbjFhSzcwVnB6ZjRqSlE0cVZVa015aGdHOWJxUm95WXRlZzJvdlJQLTJQS2t1MG5tWjVzRU1kZFFyeVVLN1llaTRPbzVac2RnOTJBb1hWNWpkTTRjSHpfREQ0WE5SYWpPR9IBwgFBVV95cUxPY09UQnlIVzRzQXBZbE5oRmtMYW9KVnNZc2hrM0JHSkdZcnFnN0JxRVUxYkhhSlVYcGF5VThVa0NYb19NeGw2cjZESDUtRkJzMXdKMjFfLXJIMl9ySGJfSkUyLUpJdXFoZWZ5M2NOd2JDWHJiRENXU0t6dUU2RFNWT0FQTlBkWFUwWl9adC1oODNiOHVBY3Nkd3ZNYkVuQ01rT21ZNUVWdWN4Wl9DbmpoLWNzcG5jWFBTbDIzNG9SOXF2QQ?oc=5" target="_blank" rel="noopener noreferrer">印度央行提高借貸成本，房貸與車貸負擔進一步加重</a>
+              </h3>
+              <p class="news-desc">印度央行監管措施讓零售貸款融資條件收緊，房貸及車貸利率上調，可能對明年第一季民間終端消費支出帶來冷卻效應。</p>
+            </div>
+            <div class="news-footer">
+              <span>The Economic Times · 12/28 23:54</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNdTNyMmxBZllsUFhCUWZGNmhXSTUwc3RtWVVjenNuMER4WmNSXzVHRkVxUWRhVFVCVllsRUZTZ2pnTEl3MlBQdDJuOU5MdV9PaWVVS0NXV1VjZVdsbjFhSzcwVnB6ZjRqSlE0cVZVa015aGdHOWJxUm95WXRlZzJvdlJQLTJQS2t1MG5tWjVzRU1kZFFyeVVLN1llaTRPbzVac2RnOTJBb1hWNWpkTTRjSHpfREQ0WE5SYWpPR9IBwgFBVV95cUxPY09UQnlIVzRzQXBZbE5oRmtMYW9KVnNZc2hrM0JHSkdZcnFnN0JxRVUxYkhhSlVYcGF5VThVa0NYb19NeGw2cjZESDUtRkJzMXdKMjFfLXJIMl9ySGJfSkUyLUpJdXFoZWZ5M2NOd2JDWHJiRENXU0t6dUU2RFNWT0FQTlBkWFUwWl9adC1oODNiOHVBY3Nkd3ZNYkVuQ01rT21ZNUVWdWN4Wl9DbmpoLWNzcG5jWFBTbDIzNG9SOXF2QQ?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="印度公債殖利率受油價地緣風險與資金吃緊牽制，震盪偏弱 銀行體系現金短缺及國際地緣政治隱憂使印度主權債受壓，殖利率維持高檔，法人年末配置轉向保守。 The Economic Times 市場觀察 公債固定收益 基礎建設 印度">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                <span class="badge-sentiment chg-down">利空</span>
+                
+                
+                <span class="tag-sector">#公債固定收益</span>
+                
+                <span class="tag-sector">#基礎建設</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQRWwzRnN6Z3pqeUpiSV8xTW5uQm94bFhqcGhhNjBuOTY0NHJmbVgxMVFYUWF1N2NhN05OY0F1VldrSklGQkxHZVNhaHZxM09ya0RKdWIwQzVZOEFBY1h4aWtKbnhnRnktQnRLT1IwZnVaS2V6d3VkdEtGSWE5WTFEOWxTczhrcjVzX05OWjFnREhuLThTQTVDdGpnTzMtejFPMDJTLTVFNWhPNG1TNmRWV0Uydk7SAboBQVVfeXFMT0pwSzRNT3BINE55QlAwSzhtelFFNDBsM0xJd0Z3bHUyckhtLVllYnRYczNVY0NqNkU3cWgzaHlfMnhpckFScnktbEtWdTVCV0JhRzBJUFJCaDF5NGtyNy1kSzVHOEdCTmI1ekxxbUpPakh1dlVTbjhyZUk4NV9JZ2U2dTIzRUhxR2h1bVZHb2dWWlZtbzVHUTN3OTUzaVh2UEJ1QlRXcVlmQld0cUp5UHZCNWI3SHdPajJB?oc=5" target="_blank" rel="noopener noreferrer">印度公債殖利率受油價地緣風險與資金吃緊牽制，震盪偏弱</a>
+              </h3>
+              <p class="news-desc">銀行體系現金短缺及國際地緣政治隱憂使印度主權債受壓，殖利率維持高檔，法人年末配置轉向保守。</p>
+            </div>
+            <div class="news-footer">
+              <span>The Economic Times · 12/28 21:24</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQRWwzRnN6Z3pqeUpiSV8xTW5uQm94bFhqcGhhNjBuOTY0NHJmbVgxMVFYUWF1N2NhN05OY0F1VldrSklGQkxHZVNhaHZxM09ya0RKdWIwQzVZOEFBY1h4aWtKbnhnRnktQnRLT1IwZnVaS2V6d3VkdEtGSWE5WTFEOWxTczhrcjVzX05OWjFnREhuLThTQTVDdGpnTzMtejFPMDJTLTVFNWhPNG1TNmRWV0Uydk7SAboBQVVfeXFMT0pwSzRNT3BINE55QlAwSzhtelFFNDBsM0xJd0Z3bHUyckhtLVllYnRYczNVY0NqNkU3cWgzaHlfMnhpckFScnktbEtWdTVCV0JhRzBJUFJCaDF5NGtyNy1kSzVHOEdCTmI1ekxxbUpPakh1dlVTbjhyZUk4NV9JZ2U2dTIzRUhxR2h1bVZHb2dWWlZtbzVHUTN3OTUzaVh2UEJ1QlRXcVlmQld0cUp5UHZCNWI3SHdPajJB?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+          <article class="news-card" data-search="盧比早盤走貶至93.10兌1美元，受美元強勢反彈壓迫 受拉美衝突避險買盤帶動美元指數上攻，印度盧比早盤下挫9派薩。央行可能適時在匯市阻貶以穩定輸入物價。 The Economic Times 市場觀察 外匯市場 進出口貿易 印度">
+            <div>
+              <div class="news-tags">
+                <span class="tag">市場觀察</span>
+                
+                
+                <span class="tag-sector">#外匯市場</span>
+                
+                <span class="tag-sector">#進出口貿易</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTG5CeGVjWlN0RGsybnNQTVZnLTJDQ2xOdzRsbktzaThDRVM2SmRsMzFzby1OcVlXNkFLSHJiQlp3V1lSZDFIR2swUEtBV21WaGxUaGNlMnJIQ1Jxb1VSUzVuOFh6aFZ0TEFMWkUzT1NsTTBhZWxOMXFCb0xROHd6bHFlNUZmSDYtakhzUzZPclVQVzBwR2dPaGNIbXZ3YjFUQllpSVVteUFTTzdwd0Jaa0tjS3dmcnVJLXRRREZsczJrQVllU1hmb3VTODI2cHh3TWt2MU1nQQ?oc=5" target="_blank" rel="noopener noreferrer">盧比早盤走貶至93.10兌1美元，受美元強勢反彈壓迫</a>
+              </h3>
+              <p class="news-desc">受拉美衝突避險買盤帶動美元指數上攻，印度盧比早盤下挫9派薩。央行可能適時在匯市阻貶以穩定輸入物價。</p>
+            </div>
+            <div class="news-footer">
+              <span>The Economic Times · 12/28 12:40</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTG5CeGVjWlN0RGsybnNQTVZnLTJDQ2xOdzRsbktzaThDRVM2SmRsMzFzby1OcVlXNkFLSHJiQlp3V1lSZDFIR2swUEtBV21WaGxUaGNlMnJIQ1Jxb1VSUzVuOFh6aFZ0TEFMWkUzT1NsTTBhZWxOMXFCb0xROHd6bHFlNUZmSDYtakhzUzZPclVQVzBwR2dPaGNIbXZ3YjFUQllpSVVteUFTTzdwd0Jaa0tjS3dmcnVJLXRRREZsczJrQVllU1hmb3VTODI2cHh3TWt2MU1nQQ?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+      
+      <div class="card region-section" data-region-card="commodities">
+        <div class="region-header">
+          <div class="region-title">🌐 大宗商品與匯率</div>
+          
+          <span class="badge-sentiment chg-flat">中性</span>
+          
+        </div>
+        <p class="region-summary">軍事打擊與晶片禁令引發地緣漣漪，稀土概念受題材推升，金油高檔微幅拉回。</p>
+        <div class="news-grid">
+          
+          <article class="news-card" data-search="川普空襲古巴與晶片管制雙重夾擊，美股開低但稀土族群逆勢飆漲 拉美地緣戰事引發防禦情緒，加上出口禁令推升關鍵材料自主供應迫切性，稀土及戰略金屬族群逆勢走高，原物料板塊呈現內部強弱分化。 Yahoo 財經 事件衝擊 稀土與關鍵金屬 國防材料 大宗商品與匯率">
+            <div>
+              <div class="news-tags">
+                <span class="tag">事件衝擊</span>
+                
+                <span class="badge-sentiment chg-up">利多</span>
+                
+                
+                <span class="tag-sector">#稀土與關鍵金屬</span>
+                
+                <span class="tag-sector">#國防材料</span>
+                
+              </div>
+              <h3 class="news-title">
+                <a href="https://news.google.com/rss/articles/CBMi1wNBVV95cUxPUW1fZ201bkZ4NEhjUExVN0RUYnpBNWFnTGZ1XzFEZ0pzZDNlbWZhekVsWUlVeWV3QmtsaGJkcVBiODdSMFVtNzZUVzdMMjl0dTN3WElrZ095VGt4SFpRZFJsS1FQUk5nd21PZ1kwRmttdVNmZzdyWktsaFZqUU1WMjlUS0doaUtHU1dPMGVoUnN5N19CLVRRQWpuVjNzX2pCdTRhbDFUUGRsdjFhblc5YUI3NTFIWlpvdVNKVHdHcTNkTTgtdE42YTN2Z2trZndZbkpCeS14ZHk3UDM3VXY3d0hNMkY5Wm5Ub3JXd2c4U1ItQnZSMzNPVlNySGM1cFhGcV9uX3ExanVfeGJFaDVkaF9vZVZoLVVHTGdjWFJZNFZYdW11ZUp1OW0zUFFtbUQ5VGlJWGJXUmw3QnIwUUJhem9jU0dRRmlqWjRJdVhELUR3QnNGS05YVnBPbldSZG9hQ3drdnFKa0xaeWk0RVd2Y0V2RWNLVV9DQXpBc24yX19IblUwQ0pzcEpvNmZRYWdOdlhGbWR5a1hBeTQ5SzktUFZjRnNiZU9ZbmtIWnlHS2YyMl9GVWdtRTVrdzF5MElRUHllb1hnZVNucXFIX0NKcTlNQllVTGM?oc=5" target="_blank" rel="noopener noreferrer">川普空襲古巴與晶片管制雙重夾擊，美股開低但稀土族群逆勢飆漲</a>
+              </h3>
+              <p class="news-desc">拉美地緣戰事引發防禦情緒，加上出口禁令推升關鍵材料自主供應迫切性，稀土及戰略金屬族群逆勢走高，原物料板塊呈現內部強弱分化。</p>
+            </div>
+            <div class="news-footer">
+              <span>Yahoo 財經 · 12/28 22:40</span>
+              <a class="read-link" href="https://news.google.com/rss/articles/CBMi1wNBVV95cUxPUW1fZ201bkZ4NEhjUExVN0RUYnpBNWFnTGZ1XzFEZ0pzZDNlbWZhekVsWUlVeWV3QmtsaGJkcVBiODdSMFVtNzZUVzdMMjl0dTN3WElrZ095VGt4SFpRZFJsS1FQUk5nd21PZ1kwRmttdVNmZzdyWktsaFZqUU1WMjlUS0doaUtHU1dPMGVoUnN5N19CLVRRQWpuVjNzX2pCdTRhbDFUUGRsdjFhblc5YUI3NTFIWlpvdVNKVHdHcTNkTTgtdE42YTN2Z2trZndZbkpCeS14ZHk3UDM3VXY3d0hNMkY5Wm5Ub3JXd2c4U1ItQnZSMzNPVlNySGM1cFhGcV9uX3ExanVfeGJFaDVkaF9vZVZoLVVHTGdjWFJZNFZYdW11ZUp1OW0zUFFtbUQ5VGlJWGJXUmw3QnIwUUJhem9jU0dRRmlqWjRJdVhELUR3QnNGS05YVnBPbldSZG9hQ3drdnFKa0xaeWk0RVd2Y0V2RWNLVV9DQXpBc24yX19IblUwQ0pzcEpvNmZRYWdOdlhGbWR5a1hBeTQ5SzktUFZjRnNiZU9ZbmtIWnlHS2YyMl9GVWdtRTVrdzF5MElRUHllb1hnZVNucXFIX0NKcTlNQllVTGM?oc=5" target="_blank" rel="noopener noreferrer">閱讀原文 →</a>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+      
+    </section>
+  </main>
+
+  <footer>
+    <div>本晨報由 GitHub Actions 每日台北時間 08:00 自動更新 · 產生時間：2026/12/29 11:03 (UTC+8)</div>
+    <div style="margin-top: 4px;">
+      
+      AI 分析引擎：Gemini（gemini-3.8-flash）·
+      
+      本頁面內容僅供市場研究參考，不構成任何投資建議。
+    </div>
+  </footer>
+
+  <script>
+    const chartsData = {"overnight": {"labels": ["🇺🇸 S&P 500 (12/28)", "🇺🇸 那斯達克 (12/28)", "🇺🇸 道瓊工業 (12/28)", "🇺🇸 費城半導體 (12/28)", "🇹🇼 台積電 ADR (12/28)", "🤖 輝達 NVDA (12/28)", "🇩🇪 德國 DAX (12/28)", "🇬🇧 英國富時 100 (12/24)", "🇫🇷 法國 CAC 40 (12/28)", "🇪🇺 歐洲斯托克 50 (12/28)"], "values": [-0.16, -0.38, -0.11, 0.84, -0.02, 0.01, 0.57, 0.28, 0.23, 0.79]}, "asia": {"labels": ["🇹🇼 台灣加權 (12/29)", "🇯🇵 日經 225 (12/29)", "🇨🇳 上證指數 (12/29)", "🇭🇰 香港恒生 (12/29)", "🇰🇷 韓國 KOSPI (12/29)", "🇮🇳 印度 Sensex (12/28)"], "values": [2.16, 1.03, 0.03, 1.0, 1.59, 0.41]}};
+    let overnightChartInst = null;
+    let asiaChartInst = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function buildBarChart(canvasId, dataset, prevInst) {
+      const ctx = document.getElementById(canvasId);
+      if (!ctx || !window.Chart) return prevInst;
+      const upColor = getCssVar("--up") || "#dc2626";
+      const downColor = getCssVar("--down") || "#16a34a";
+      const textColor = getCssVar("--text-muted") || "#475569";
+      const gridColor = getCssVar("--border") || "#e2e8f0";
+
+      const colors = dataset.values.map(v => v >= 0 ? upColor : downColor);
+      if (prevInst) prevInst.destroy();
+      return new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: dataset.labels,
+          datasets: [{
+            label: "漲跌幅 (%)",
+            data: dataset.values,
+            backgroundColor: colors,
+            borderRadius: 6,
+            maxBarThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (c) => `${c.raw >= 0 ? "+" : ""}${Number(c.raw).toFixed(2)}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: gridColor },
+              ticks: { color: textColor, callback: (v) => `${v}%` }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: textColor, font: { family: "Noto Sans TC", size: 11.5, weight: "600" } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderAllCharts() {
+      overnightChartInst = buildBarChart("overnightChart", chartsData.overnight, overnightChartInst);
+      asiaChartInst = buildBarChart("asiaChart", chartsData.asia, asiaChartInst);
+    }
+
+    // 主題切換
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("news-theme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeBtn.textContent = savedTheme === "dark" ? "☀️ 淺色" : "🌙 深色";
+
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("news-theme", next);
+      themeBtn.textContent = next === "dark" ? "☀️ 淺色" : "🌙 深色";
+      renderAllCharts();
+    });
+
+    // 漲跌配色切換（紅漲綠跌 / 綠漲紅跌）
+    const colorModeBtn = document.getElementById("colorModeBtn");
+    const savedColorMode = localStorage.getItem("news-color-mode") || "tw";
+    document.documentElement.setAttribute("data-color-mode", savedColorMode);
+    colorModeBtn.textContent = savedColorMode === "tw" ? "紅漲綠跌" : "綠漲紅跌";
+
+    colorModeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-color-mode") === "tw" ? "us" : "tw";
+      document.documentElement.setAttribute("data-color-mode", next);
+      localStorage.setItem("news-color-mode", next);
+      colorModeBtn.textContent = next === "tw" ? "紅漲綠跌" : "綠漲紅跌";
+      renderAllCharts();
+    });
+
+    // 區域篩選與關鍵字搜尋
+    let activeRegion = "all";
+    const tabs = document.querySelectorAll("#regionTabs .tab");
+    const regionCards = document.querySelectorAll("[data-region-card]");
+    const searchInput = document.getElementById("searchInput");
+
+    function applyFilters() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      regionCards.forEach(card => {
+        const rid = card.getAttribute("data-region-card");
+        const regionMatch = activeRegion === "all" || rid === activeRegion;
+        if (!regionMatch) {
+          card.classList.add("hidden");
+          return;
+        }
+        const articles = card.querySelectorAll(".news-card");
+        let visibleCount = 0;
+        articles.forEach(art => {
+          const hay = (art.getAttribute("data-search") || "").toLowerCase();
+          const show = !q || hay.includes(q);
+          art.classList.toggle("hidden", !show);
+          if (show) visibleCount++;
+        });
+        card.classList.toggle("hidden", visibleCount === 0 && q.length > 0);
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeRegion = tab.getAttribute("data-region");
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    renderAllCharts();
+  </script>
+</body>
+</html>
