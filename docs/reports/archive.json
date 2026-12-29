@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-30",
+    "file": "reports/2026-12-30.html",
+    "headline": "美股四大指數收黑且費半重挫，台積電ADR走弱，台股開盤保守承壓。",
+    "sentiment_label": "謹慎防禦",
+    "score": 42
+  },
+  {
     "date": "2026-12-29",
     "file": "reports/2026-12-29.html",
     "headline": "費半逆勢走揚抵銷美股跌勢，台股維持高檔震盪、聚焦AI核心供應鏈。",
