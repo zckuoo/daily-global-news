@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-31",
+    "file": "reports/2026-12-31.html",
+    "headline": "已更新全球股債匯核心報價與最新各國快訊（目前為備援模式，待 Gemini API 連線後顯示深度策略解讀）。",
+    "sentiment_label": "中性震盪",
+    "score": 48
+  },
+  {
     "date": "2026-12-30",
     "file": "reports/2026-12-30.html",
     "headline": "美股回檔交投平穩，台股高檔震盪留意AI供應鏈分流與結帳賣壓。",
